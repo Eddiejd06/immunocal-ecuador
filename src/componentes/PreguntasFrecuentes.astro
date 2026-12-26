@@ -1,0 +1,66 @@
+---
+import { configuracionSitio } from '../datos/configuracionSitio';
+import { construirEnlaceWhatsapp } from '../utilidades/whatsapp';
+
+const { asesor, preguntasFrecuentes } = configuracionSitio;
+
+const enlaceDudaWhatsapp = construirEnlaceWhatsapp(
+  asesor.telefonoWhatsapp,
+  'Hola, tengo una pregunta adicional sobre Immunocal en Ecuador.'
+);
+---
+
+<section id="preguntas" class="seccion-espaciada bg-white">
+  <div class="contenedor-principal">
+    <div class="mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="etiqueta-confianza">Resolvemos tus dudas</span>
+        <h2 class="titulo-seccion mt-4">Preguntas frecuentes en Ecuador</h2>
+        <p class="subtitulo-seccion">
+          Información clara sobre envíos, originalidad y cómo elegir tu
+          presentación de Immunocal.
+        </p>
+      </div>
+
+      <!-- Acordeón accesible nativo (0 KB de JavaScript) -->
+      <div class="mt-8 space-y-3">
+        {
+          preguntasFrecuentes.map((item, indice) => (
+            <details
+              class="group rounded-2xl border border-borde-suave bg-fondo-suave p-5 transition-colors open:border-cian-cientifico/50 open:bg-white"
+              open={indice === 0}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-azul-marino">
+                <span>{item.pregunta}</span>
+                <span
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-cian-cientifico shadow-xs transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 border-t border-borde-suave pt-3 text-sm leading-relaxed text-texto-secundario sm:text-base">
+                {item.respuesta}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+
+      <!-- Llamado secundario para preguntas específicas -->
+      <div class="mt-8 rounded-2xl bg-fondo-suave p-6 text-center">
+        <p class="text-sm font-semibold text-azul-marino sm:text-base">
+          ¿Tienes otra consulta sobre precios, envíos o preparación?
+        </p>
+        <a
+          href={enlaceDudaWhatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="boton-primario mt-4 w-full sm:w-auto"
+        >
+          Preguntar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

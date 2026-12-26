@@ -1,0 +1,116 @@
+---
+import '../estilos/globales.css';
+import { configuracionSitio } from '../datos/configuracionSitio';
+
+interface PropiedadesPlantilla {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const {
+  titulo = configuracionSitio.seo.titulo,
+  descripcion = configuracionSitio.seo.descripcion,
+} = Astro.props as PropiedadesPlantilla;
+
+const { seo, preguntasFrecuentes } = configuracionSitio;
+
+// Datos estructurados JSON-LD (FAQPage) generados automáticamente desde configuracionSitio.ts
+const esquemaPreguntasFrecuentes = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntasFrecuentes.map((item) => ({
+    '@type': 'Question',
+    name: item.pregunta,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.respuesta,
+    },
+  })),
+};
+---
+
+<!doctype html>
+<html lang={seo.idioma}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={seo.urlSitio} />
+
+    <!-- Open Graph (Vista previa en WhatsApp y Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={seo.urlSitio} />
+
+    <!-- Datos estructurados JSON-LD para Google (FAQPage) -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(esquemaPreguntasFrecuentes)}
+    />
+
+    <!-- Hook opcional para Google Analytics 4 (se activa solo si colocas tu ID en configuracionSitio.ts) -->
+    {
+      seo.idGoogleAnalytics && (
+        <>
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${seo.idGoogleAnalytics}`}
+          />
+          <script
+            is:inline
+            define:vars={{ idGa: seo.idGoogleAnalytics }}
+          >
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              window.dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', idGa);
+          </script>
+        </>
+      )
+    }
+
+    <!-- Hook opcional para Meta Pixel (se activa solo si colocas tu ID en configuracionSitio.ts) -->
+    {
+      seo.idMetaPixel && (
+        <script is:inline define:vars={{ idPixel: seo.idMetaPixel }}>
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod
+                ? n.callMethod.apply(n, arguments)
+                : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(
+            window,
+            document,
+            'script',
+            'https://connect.facebook.net/en_US/fbevents.js'
+          );
+          fbq('init', idPixel);
+          fbq('track', 'PageView');
+        </script>
+      )
+    }
+  </head>
+
+  <body class="bg-fondo-claro text-texto-principal">
+    <slot />
+  </body>
+</html>

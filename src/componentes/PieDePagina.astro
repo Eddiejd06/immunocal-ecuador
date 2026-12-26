@@ -1,0 +1,85 @@
+---
+import { configuracionSitio } from '../datos/configuracionSitio';
+import { construirEnlaceWhatsapp } from '../utilidades/whatsapp';
+
+const { asesor, navegacion, pieDePagina } = configuracionSitio;
+const anioActual = new Date().getFullYear();
+
+const enlaceWhatsappPie = construirEnlaceWhatsapp(
+  asesor.telefonoWhatsapp,
+  asesor.mensajeGeneralWhatsapp
+);
+---
+
+<footer class="border-t border-borde-suave bg-azul-marino text-slate-200">
+  <div class="contenedor-principal py-12">
+    <div class="grid gap-8 md:grid-cols-12">
+      <!-- Identidad del asesor -->
+      <div class="md:col-span-5">
+        <p class="text-lg font-bold text-white">Immunocal Ecuador</p>
+        <p class="mt-1 text-sm font-medium text-cian-cientifico">
+          {asesor.nombre} — {asesor.titulo}
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          {asesor.ciudadBase}. Producto 100% original sellado con despacho
+          directo desde bodega oficial.
+        </p>
+      </div>
+
+      <!-- Enlaces rápidos -->
+      <div class="md:col-span-3">
+        <p class="text-sm font-bold tracking-wider text-white uppercase">
+          Secciones
+        </p>
+        <ul class="mt-3 space-y-2 text-sm">
+          {
+            navegacion.map((enlace) => (
+              <li>
+                <a
+                  href={enlace.destino}
+                  class="text-slate-300 transition-colors hover:text-cian-cientifico"
+                >
+                  {enlace.etiqueta}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contacto directo -->
+      <div class="md:col-span-4">
+        <p class="text-sm font-bold tracking-wider text-white uppercase">
+          Atención personalizada
+        </p>
+        <p class="mt-3 text-sm text-slate-300">
+          Escríbeme para conocer precios vigentes, paquetes y tiempos de entrega
+          en tu provincia.
+        </p>
+        <a
+          href={enlaceWhatsappPie}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="boton-primario mt-4 w-full sm:w-auto"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Avisos legales obligatorios (Cumplimiento Immunotec / ARCSA / Ads) -->
+    <div class="mt-10 space-y-3 border-t border-white/15 pt-6 text-xs leading-relaxed text-slate-300">
+      <p>
+        <strong class="text-white">Aviso de Consultor Independiente:</strong>
+        {' '}{pieDePagina.avisoLegalIndependiente}
+      </p>
+      <p>
+        <strong class="text-white">Aviso de bienestar:</strong>
+        {' '}{pieDePagina.avisoBienestar}
+      </p>
+      <p class="pt-2 text-slate-400">
+        © {anioActual} {asesor.nombre} — Consultor Independiente de Immunotec en Ecuador.
+      </p>
+    </div>
+  </div>
+</footer>

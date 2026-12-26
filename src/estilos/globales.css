@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Tokens de diseño de la marca en español (Tailwind v4) */
+@theme {
+  --color-azul-marino: #0A2540;
+  --color-cian-cientifico: #00A8E8;
+  --color-verde-whatsapp: #16A34A;
+  --color-verde-whatsapp-hover: #15803D;
+  --color-fondo-claro: #FFFFFF;
+  --color-fondo-suave: #F8FAFC;
+  --color-texto-principal: #0F172A;
+  --color-texto-secundario: #475569;
+  --color-borde-suave: #E2E8F0;
+}
+
+/* Estilos base globales */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-fondo-claro);
+    color: var(--color-texto-principal);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Clases semánticas reutilizables 100% en español (Mobile-First) */
+@layer components {
+  .contenedor-principal {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .seccion-espaciada {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .titulo-seccion {
+    @apply text-2xl font-bold tracking-tight text-azul-marino sm:text-3xl lg:text-4xl;
+  }
+
+  .subtitulo-seccion {
+    @apply mt-3 text-base text-texto-secundario sm:text-lg;
+  }
+
+  .boton-primario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-verde-whatsapp px-6 py-3.5 text-center text-base font-semibold text-white shadow-md transition-all duration-200 hover:bg-verde-whatsapp-hover active:scale-[0.98];
+  }
+
+  .boton-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-azul-marino bg-white px-6 py-3 text-center text-base font-semibold text-azul-marino transition-all duration-200 hover:bg-azul-marino hover:text-white active:scale-[0.98];
+  }
+
+  .tarjeta-producto {
+    @apply flex flex-col justify-between rounded-2xl border border-borde-suave bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-lg;
+  }
+
+  .etiqueta-confianza {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-cian-cientifico/10 px-3 py-1 text-xs font-semibold text-azul-marino;
+  }
+}

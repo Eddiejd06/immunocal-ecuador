@@ -1,0 +1,331 @@
+---
+import { configuracionSitio } from '../datos/configuracionSitio';
+
+const { asesor, diagnostico, productos } = configuracionSitio;
+
+// Datos mínimos que necesita el navegador para calcular la recomendación
+const datosCliente = JSON.stringify({
+  telefonoWhatsapp: asesor.telefonoWhatsapp,
+  productos: productos.map((p) => ({
+    id: p.id,
+    nombre: p.nombre,
+    etiqueta: p.etiqueta,
+    resumen: p.resumen,
+  })),
+});
+---
+
+<section
+  id="diagnostico"
+  class="seccion-espaciada bg-white"
+  data-configuracion-diagnostico={datosCliente}
+>
+  <div class="contenedor-principal">
+    <div class="mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="etiqueta-confianza">Orientación en 30 segundos</span>
+        <h2 class="titulo-seccion mt-4">{diagnostico.titulo}</h2>
+        <p class="subtitulo-seccion">{diagnostico.subtitulo}</p>
+      </div>
+
+      <!-- Contenedor interactivo del test -->
+      <div
+        class="mt-8 rounded-3xl border border-borde-suave bg-fondo-suave p-6 shadow-sm sm:p-8"
+      >
+        <!-- Barra de progreso -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs font-semibold text-azul-marino">
+            <span id="etiqueta-paso-actual">Paso 1 de 3</span>
+            <span id="porcentaje-progreso">33%</span>
+          </div>
+          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-borde-suave">
+            <div
+              id="barra-progreso"
+              class="h-full w-1/3 rounded-full bg-cian-cientifico transition-all duration-300"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Paso 1: Objetivo principal -->
+        <div id="paso-1" class="bloque-paso">
+          <h3 class="text-lg font-bold text-azul-marino sm:text-xl">
+            1. ¿Cuál es tu objetivo principal hoy?
+          </h3>
+          <div class="mt-4 grid gap-3">
+            {
+              diagnostico.objetivos.map((objetivo) => (
+                <button
+                  type="button"
+                  class="opcion-objetivo flex w-full items-center justify-between rounded-xl border border-borde-suave bg-white p-4 text-left text-sm font-medium text-texto-principal transition-all hover:border-cian-cientifico hover:bg-cian-cientifico/5 sm:text-base"
+                  data-objetivo-texto={objetivo.texto}
+                  data-producto-base={objetivo.productoRecomendado}
+                >
+                  <span>{objetivo.texto}</span>
+                  <span class="text-cian-cientifico" aria-hidden="true">→</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Paso 2: Perfil -->
+        <div id="paso-2" class="bloque-paso hidden">
+          <h3 class="text-lg font-bold text-azul-marino sm:text-xl">
+            2. ¿Cuál opción describe mejor tu perfil?
+          </h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            {
+              diagnostico.perfiles.map((perfil) => (
+                <button
+                  type="button"
+                  class="opcion-perfil flex w-full items-center justify-between rounded-xl border border-borde-suave bg-white p-4 text-left text-sm font-medium text-texto-principal transition-all hover:border-cian-cientifico hover:bg-cian-cientifico/5"
+                  data-perfil-id={perfil.id}
+                  data-perfil-texto={perfil.texto}
+                >
+                  <span>{perfil.texto}</span>
+                  <span class="text-cian-cientifico" aria-hidden="true">→</span>
+                </button>
+              ))
+            }
+          </div>
+          <button
+            type="button"
+            id="volver-paso-1"
+            class="mt-4 text-xs font-semibold text-texto-secundario underline hover:text-azul-marino"
+          >
+            ← Volver al paso anterior
+          </button>
+        </div>
+
+        <!-- Paso 3: Ciudad de Ecuador -->
+        <div id="paso-3" class="bloque-paso hidden">
+          <h3 class="text-lg font-bold text-azul-marino sm:text-xl">
+            3. ¿En qué ciudad de Ecuador deseas recibir tu pedido?
+          </h3>
+          <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {
+              diagnostico.ciudadesSugeridas.map((ciudad) => (
+                <button
+                  type="button"
+                  class="opcion-ciudad rounded-xl border border-borde-suave bg-white px-3.5 py-3 text-center text-sm font-medium text-texto-principal transition-all hover:border-cian-cientifico hover:bg-cian-cientifico/5"
+                  data-ciudad={ciudad}
+                >
+                  {ciudad}
+                </button>
+              ))
+            }
+          </div>
+          <button
+            type="button"
+            id="volver-paso-2"
+            class="mt-4 text-xs font-semibold text-texto-secundario underline hover:text-azul-marino"
+          >
+            ← Volver al paso anterior
+          </button>
+        </div>
+
+        <!-- Resultado final -->
+        <div id="resultado-diagnostico" class="hidden">
+          <div class="rounded-2xl border-2 border-cian-cientifico bg-white p-6">
+            <span
+              id="resultado-etiqueta"
+              class="inline-flex rounded-full bg-azul-marino px-3 py-1 text-xs font-semibold text-white"
+            ></span>
+
+            <p class="mt-3 text-xs font-semibold tracking-wider text-texto-secundario uppercase">
+              Presentación sugerida para ti
+            </p>
+            <h3
+              id="resultado-nombre"
+              class="mt-1 text-2xl font-extrabold text-azul-marino sm:text-3xl"
+            ></h3>
+
+            <p
+              id="resultado-resumen"
+              class="mt-2 text-sm leading-relaxed text-texto-secundario sm:text-base"
+            ></p>
+
+            <div class="mt-4 rounded-xl bg-fondo-suave p-3.5 text-xs text-texto-secundario sm:text-sm">
+              <p>
+                <strong class="text-azul-marino">Tu selección:</strong>
+                <span id="resultado-detalle-seleccion"></span>
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                id="boton-whatsapp-diagnostico"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton-primario w-full sm:w-auto"
+              >
+                Recibir precio y asesoría por WhatsApp
+              </a>
+              <button
+                type="button"
+                id="reiniciar-diagnostico"
+                class="text-sm font-semibold text-texto-secundario underline hover:text-azul-marino"
+              >
+                Repetir test
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { construirEnlaceWhatsapp } from '../utilidades/whatsapp';
+
+  interface ProductoResumen {
+    id: 'regular' | 'platinum' | 'sport';
+    nombre: string;
+    etiqueta: string;
+    resumen: string;
+  }
+
+  interface ConfiguracionCliente {
+    telefonoWhatsapp: string;
+    productos: ProductoResumen[];
+  }
+
+  const seccion = document.getElementById('diagnostico');
+  const datosCrudos = seccion?.getAttribute('data-configuracion-diagnostico');
+
+  if (seccion && datosCrudos) {
+    const configuracion: ConfiguracionCliente = JSON.parse(datosCrudos);
+
+    let objetivoSeleccionado = '';
+    let productoBase: 'regular' | 'platinum' | 'sport' = 'regular';
+    let perfilId = '';
+    let perfilTexto = '';
+    let ciudadSeleccionada = '';
+
+    const paso1 = document.getElementById('paso-1');
+    const paso2 = document.getElementById('paso-2');
+    const paso3 = document.getElementById('paso-3');
+    const bloqueResultado = document.getElementById('resultado-diagnostico');
+    const etiquetaPaso = document.getElementById('etiqueta-paso-actual');
+    const porcentajeProgreso = document.getElementById('porcentaje-progreso');
+    const barraProgreso = document.getElementById('barra-progreso');
+
+    const resultadoEtiqueta = document.getElementById('resultado-etiqueta');
+    const resultadoNombre = document.getElementById('resultado-nombre');
+    const resultadoResumen = document.getElementById('resultado-resumen');
+    const resultadoDetalle = document.getElementById('resultado-detalle-seleccion');
+    const botonWhatsapp = document.getElementById('boton-whatsapp-diagnostico');
+
+    function mostrarVista(vista: 1 | 2 | 3 | 'resultado') {
+      paso1?.classList.toggle('hidden', vista !== 1);
+      paso2?.classList.toggle('hidden', vista !== 2);
+      paso3?.classList.toggle('hidden', vista !== 3);
+      bloqueResultado?.classList.toggle('hidden', vista !== 'resultado');
+
+      if (!etiquetaPaso || !porcentajeProgreso || !barraProgreso) return;
+
+      if (vista === 1) {
+        etiquetaPaso.textContent = 'Paso 1 de 3';
+        porcentajeProgreso.textContent = '33%';
+        barraProgreso.style.width = '33%';
+      } else if (vista === 2) {
+        etiquetaPaso.textContent = 'Paso 2 de 3';
+        porcentajeProgreso.textContent = '66%';
+        barraProgreso.style.width = '66%';
+      } else if (vista === 3) {
+        etiquetaPaso.textContent = 'Paso 3 de 3';
+        porcentajeProgreso.textContent = '90%';
+        barraProgreso.style.width = '90%';
+      } else {
+        etiquetaPaso.textContent = 'Recomendación lista';
+        porcentajeProgreso.textContent = '100%';
+        barraProgreso.style.width = '100%';
+      }
+    }
+
+    function calcularYMostrarResultado() {
+      let idRecomendado: 'regular' | 'platinum' | 'sport' = productoBase;
+
+      if (perfilId === 'deportista') {
+        idRecomendado = 'sport';
+      } else if (
+        (perfilId === 'adulto-35' || perfilId === 'adulto-mayor') &&
+        idRecomendado === 'regular'
+      ) {
+        idRecomendado = 'platinum';
+      }
+
+      const productoElegido =
+        configuracion.productos.find((p) => p.id === idRecomendado) ??
+        configuracion.productos[0];
+
+      if (!productoElegido) return;
+
+      if (resultadoEtiqueta) resultadoEtiqueta.textContent = productoElegido.etiqueta;
+      if (resultadoNombre) resultadoNombre.textContent = productoElegido.nombre;
+      if (resultadoResumen) resultadoResumen.textContent = productoElegido.resumen;
+      if (resultadoDetalle) {
+        resultadoDetalle.textContent = ` ${objetivoSeleccionado} • ${perfilTexto} • Ciudad: ${ciudadSeleccionada}.`;
+      }
+
+      const mensajePersonalizado =
+        `Hola, realicé el test en tu página web y me recomendaron ${productoElegido.nombre}. ` +
+        `Mi objetivo es: ${objetivoSeleccionado}. ` +
+        `Mi perfil: ${perfilTexto}. ` +
+        `Escribo desde ${ciudadSeleccionada} (Ecuador). ¿Me compartes precio y disponibilidad?`;
+
+      if (botonWhatsapp instanceof HTMLAnchorElement) {
+        botonWhatsapp.href = construirEnlaceWhatsapp(
+          configuracion.telefonoWhatsapp,
+          mensajePersonalizado
+        );
+      }
+
+      mostrarVista('resultado');
+    }
+
+    // Eventos del Paso 1
+    document.querySelectorAll<HTMLButtonElement>('.opcion-objetivo').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        objetivoSeleccionado = boton.dataset.objetivoTexto ?? '';
+        const base = boton.dataset.productoBase;
+        if (base === 'regular' || base === 'platinum' || base === 'sport') {
+          productoBase = base;
+        }
+        mostrarVista(2);
+      });
+    });
+
+    // Eventos del Paso 2
+    document.querySelectorAll<HTMLButtonElement>('.opcion-perfil').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        perfilId = boton.dataset.perfilId ?? '';
+        perfilTexto = boton.dataset.perfilTexto ?? '';
+        mostrarVista(3);
+      });
+    });
+
+    // Eventos del Paso 3
+    document.querySelectorAll<HTMLButtonElement>('.opcion-ciudad').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        ciudadSeleccionada = boton.dataset.ciudad ?? 'Ecuador';
+        calcularYMostrarResultado();
+      });
+    });
+
+    // Navegación hacia atrás y reinicio
+    document.getElementById('volver-paso-1')?.addEventListener('click', () => {
+      mostrarVista(1);
+    });
+
+    document.getElementById('volver-paso-2')?.addEventListener('click', () => {
+      mostrarVista(2);
+    });
+
+    document.getElementById('reiniciar-diagnostico')?.addEventListener('click', () => {
+      mostrarVista(1);
+    });
+  }
+</script>

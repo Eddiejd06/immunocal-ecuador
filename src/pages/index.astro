@@ -1,16 +1,30 @@
 ---
+import PlantillaBase from '../disenos/PlantillaBase.astro';
+import BarraNavegacion from '../componentes/BarraNavegacion.astro';
+import SeccionPortada from '../componentes/SeccionPortada.astro';
+import SeccionProblemas from '../componentes/SeccionProblemas.astro';
+import CienciaGlutation from '../componentes/CienciaGlutation.astro';
+import ComparativaProductos from '../componentes/ComparativaProductos.astro';
+import DiagnosticoInteractivo from '../componentes/DiagnosticoInteractivo.astro';
+import PerfilAsesor from '../componentes/PerfilAsesor.astro';
+import PreguntasFrecuentes from '../componentes/PreguntasFrecuentes.astro';
+import PieDePagina from '../componentes/PieDePagina.astro';
+import BotonWhatsappFlotante from '../componentes/BotonWhatsappFlotante.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<PlantillaBase>
+  <BarraNavegacion />
+
+  <main>
+    <SeccionPortada />
+    <SeccionProblemas />
+    <CienciaGlutation />
+    <ComparativaProductos />
+    <DiagnosticoInteractivo />
+    <PerfilAsesor />
+    <PreguntasFrecuentes />
+  </main>
+
+  <PieDePagina />
+  <BotonWhatsappFlotante />
+</PlantillaBase>
