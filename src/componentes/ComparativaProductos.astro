@@ -114,19 +114,13 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                 <h3 class="mt-4 text-2xl font-bold text-azul-marino">
                   {producto.nombre}
                 </h3>
-
-                <p class="mt-2 text-sm leading-relaxed text-texto-secundario">
-                  {producto.resumen}
+                <p class="mt-1 text-sm font-medium text-cian-cientifico">
+                  {producto.paraQuien}
                 </p>
 
-                <div class="mt-4 rounded-xl border border-borde-suave/70 bg-fondo-suave p-3.5">
-                  <p class="text-xs font-semibold tracking-wide text-azul-marino uppercase">
-                    En la práctica
-                  </p>
-                  <p class="mt-1.5 text-sm leading-relaxed text-texto-secundario italic">
-                    “{producto.casoReal}”
-                  </p>
-                </div>
+                <p class="mt-3 text-sm leading-relaxed text-texto-secundario">
+                  {producto.resumen}
+                </p>
 
                 <ul class="mt-5 space-y-2.5">
                   {producto.beneficios.map((beneficio) => (
@@ -179,8 +173,8 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
               Potencia tu rutina con la línea Optimizer
             </p>
             <p class="mt-2 text-sm text-texto-secundario sm:text-base">
-              Superalimentos y energía saludable diseñados para complementar tu
-              consumo diario de Immunocal.
+              Dos complementos para sumar a tu sobre diario de Immunocal: uno con
+              frutas y vegetales, y otro para las tardes de mucho trabajo.
             </p>
           </div>
 
@@ -257,6 +251,9 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                     <h3 class="mt-4 text-2xl font-bold text-azul-marino">
                       {producto.nombre}
                     </h3>
+                    <p class="mt-1 text-sm font-medium text-cian-cientifico">
+                      {producto.paraQuien}
+                    </p>
 
                     {producto.presentacion && (
                       <p class="mt-1 text-xs font-medium text-texto-secundario">
@@ -267,15 +264,6 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                     <p class="mt-3 text-sm leading-relaxed text-texto-secundario">
                       {producto.resumen}
                     </p>
-
-                    <div class="mt-4 rounded-xl border border-borde-suave/70 bg-fondo-suave p-3.5">
-                      <p class="text-xs font-semibold tracking-wide text-azul-marino uppercase">
-                        En la práctica
-                      </p>
-                      <p class="mt-1.5 text-sm leading-relaxed text-texto-secundario italic">
-                        “{producto.casoReal}”
-                      </p>
-                    </div>
 
                     <ul class="mt-5 space-y-2.5">
                       {producto.beneficios.map((beneficio) => (
@@ -322,8 +310,8 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
     {
       asesor.enlaceTiendaOficial && (
         <div class="mt-10 text-center">
-          <p class="text-sm text-texto-secundario">
-            Compra directamente en línea con tarjeta en la tienda oficial de Immunotec.
+          <p class="text-sm font-semibold text-azul-marino">
+            Compra directa en línea con tarjeta y despacho oficial
           </p>
           <a
             href={asesor.enlaceTiendaOficial}

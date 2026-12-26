@@ -11,24 +11,49 @@ const { problemas } = configuracionSitio;
       <p class="subtitulo-seccion">{problemas.subtitulo}</p>
     </div>
 
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- Tarjetas con formatos distintos para evitar una cuadrícula simétrica -->
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
-        problemas.tarjetas.map((tarjeta, indice) => (
-          <article class="rounded-2xl border border-borde-suave bg-white p-6 shadow-sm">
-            <span
-              class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cian-cientifico/10 text-sm font-bold text-azul-marino"
-              aria-hidden="true"
-            >
-              0{indice + 1}
-            </span>
-            <h3 class="mt-4 text-lg font-bold text-azul-marino">
-              {tarjeta.titulo}
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-texto-secundario">
-              {tarjeta.descripcion}
-            </p>
-          </article>
-        ))
+        problemas.tarjetas.map((tarjeta) => {
+          if (tarjeta.formato === 'dato') {
+            return (
+              <article class="flex flex-col justify-center rounded-2xl bg-azul-marino p-7 text-white shadow-sm lg:row-span-2">
+                <p class="text-5xl font-extrabold text-cian-cientifico sm:text-6xl">
+                  {tarjeta.cifra}
+                </p>
+                <p class="mt-4 text-base leading-relaxed text-slate-100">
+                  {tarjeta.texto}
+                </p>
+                {tarjeta.fuente && (
+                  <p class="mt-4 text-xs text-slate-400">
+                    Fuente: {tarjeta.fuente}
+                  </p>
+                )}
+              </article>
+            );
+          }
+
+          if (tarjeta.formato === 'parrafo') {
+            return (
+              <article class="rounded-2xl border border-borde-suave bg-white p-6 sm:col-span-2">
+                <p class="text-base leading-relaxed text-texto-principal sm:text-lg">
+                  {tarjeta.texto}
+                </p>
+              </article>
+            );
+          }
+
+          return (
+            <article class="rounded-2xl border border-borde-suave bg-white p-6 shadow-sm">
+              <h3 class="text-lg font-bold text-azul-marino">
+                {tarjeta.titulo}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-texto-secundario">
+                {tarjeta.descripcion}
+              </p>
+            </article>
+          );
+        })
       }
     </div>
   </div>

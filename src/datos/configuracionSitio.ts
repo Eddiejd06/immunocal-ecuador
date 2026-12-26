@@ -10,6 +10,8 @@ export interface DatosAsesor {
   titulo: string;
   ciudadBase: string;
   fotoAsesor: string;
+  aniosExperiencia: string;
+  frasePersonal: string;
   telefonoWhatsapp: string; // Formato Ecuador sin "+": 5939XXXXXXXX
   telefonoLlamadas: string; // Teléfono visible para llamadas directas (enlace tel:)
   mensajeGeneralWhatsapp: string;
@@ -20,6 +22,7 @@ export interface DatosAsesor {
 }
 
 export interface RespaldoEcuador {
+  ciudadDespacho: string;
   referenciaDespacho: string;
   garantiaDevolucion: string;
   notaArcsa: string;
@@ -31,10 +34,11 @@ export interface EnlaceNavegacion {
   destino: string;
 }
 
-export interface TarjetaProblema {
-  titulo: string;
-  descripcion: string;
-}
+// Cada tarjeta de la sección de problemas puede tener un formato distinto
+export type TarjetaProblema =
+  | { formato: 'subtitulo'; titulo: string; descripcion: string }
+  | { formato: 'parrafo'; texto: string }
+  | { formato: 'dato'; cifra: string; texto: string; fuente?: string };
 
 export interface PuntoCiencia {
   cifra: string;
@@ -54,13 +58,13 @@ export interface ProductoImmunocal {
   categoria: 'principal' | 'potenciador';
   nombre: string;
   etiqueta: string;
+  paraQuien: string; // Una sola línea breve que se muestra debajo del nombre
   insigniaImagen?: string;
   imagenPrincipal?: string;
   imagenSecundaria?: string;
   textoAlternativo?: string;
   presentacion?: string;
   resumen: string;
-  casoReal: string;
   beneficios: string[];
   mensajeWhatsapp: string;
   destacado?: boolean;
@@ -135,33 +139,36 @@ export const configuracionSitio: ConfiguracionSitio = {
   asesor: {
     nombre: 'Eddison Terán',
     titulo: 'Consultor Independiente de Immunotec en Ecuador',
-    ciudadBase: 'Quevedo, Los Ríos — Envíos a las 24 provincias de Ecuador',
+    ciudadBase: 'Quevedo, Los Ríos',
     fotoAsesor: '/imagenes/asesor.webp',
+    aniosExperiencia: '[EDITAR: años]',
+    frasePersonal: '[EDITAR: frase personal]',
     telefonoWhatsapp: '593984142356', // Formato internacional sin "+": 593 + 9 dígitos
     telefonoLlamadas: '+593 98 414 2356',
     mensajeGeneralWhatsapp:
       'Hola, quiero recibir asesoría gratuita sobre Immunocal en Ecuador.',
     enlaceTiendaOficial: 'https://www.immunotec.com/es-EC/edissonteran/products',
     descripcionCorta:
-      'Soy Eddison Terán y te atiendo directamente desde Quevedo, Los Ríos, coordinando envíos seguros a las 24 provincias del Ecuador. Llevo [EDITAR: años de experiencia] asesorando a personas y familias sobre cómo incorporar Immunocal en su día a día. [EDITAR: historia personal breve]. Mi compromiso es ayudarte a elegir la presentación adecuada, explicarte la preparación correcta en frío para cuidar la proteína y gestionar tu pedido directo desde los centros de distribución oficiales de Immunotec en Ecuador.',
+      'Te atiendo yo mismo desde Quevedo y coordino envíos a las 24 provincias. Te ayudo a elegir la presentación que te conviene, te explico cómo prepararla sin dañar la proteína y sigo tu pedido hasta que llegue.',
     garantias: [
-      'Producto 100% original, sellado de fábrica y con lote vigente.',
-      'Despacho directo desde los centros de distribución oficiales de Immunotec en Ecuador.',
-      'Envíos seguros con número de guía a las 24 provincias (Costa, Sierra, Amazonía y Galápagos).',
-      'Asesoría personalizada gratuita sobre preparación en frío y consumo diario.',
+      'Producto original, sellado de fábrica y con lote vigente.',
+      'Despacho desde los centros de distribución oficiales de Immunotec en Ecuador.',
+      'Envío con número de guía a Costa, Sierra, Amazonía y Galápagos.',
+      'Asesoría gratuita antes y después de tu compra.',
     ],
     testimonio: {
-      nombre: '[EDITAR CON TESTIMONIO REAL: Nombre del cliente]',
-      ciudad: '[EDITAR: Ciudad, Ecuador]',
-      cita: '[EDITAR CON TESTIMONIO REAL: Ejemplo — "Recibí mis cajas selladas en 48 horas y Eddison me explicó paso a paso cómo mezclar Immunocal en frío para aprovechar cada sobre."]',
+      nombre: 'Mayra Boquez',
+      ciudad: 'Guayaquil, Ecuador',
+      cita: '[]',
     },
   },
 
   respaldoEcuador: {
+    ciudadDespacho: '[EDITAR: referencia o ciudad de bodega/despacho]',
     referenciaDespacho:
-      'Todos los pedidos se despachan sellados desde los centros de distribución oficiales de Immunotec en Ecuador ([EDITAR: referencia o ciudad de bodega/despacho]), con entrega por courier autorizado a las 24 provincias.',
+      'Los pedidos salen sellados desde los centros de distribución oficiales de Immunotec en Ecuador y llegan por courier autorizado a las 24 provincias.',
     garantiaDevolucion:
-      'Tu pedido cuenta con la garantía de satisfacción y política de devolución oficial de Immunotec en Ecuador ([EDITAR: plazo vigente en días]) para compras realizadas por canales autorizados.',
+      'Tu compra está cubierta por la garantía de satisfacción y la política de devolución oficial de Immunotec en Ecuador ([EDITAR: plazo vigente en días]).',
     notaArcsa:
       'Producto comercializado legalmente en Ecuador con Notificación Sanitaria vigente ante la ARCSA (Agencia Nacional de Regulación, Control y Vigilancia Sanitaria).',
     registroArcsa: '[EDITAR: código de Notificación Sanitaria ARCSA del envase]',
@@ -176,10 +183,9 @@ export const configuracionSitio: ConfiguracionSitio = {
 
   portada: {
     etiquetaSuperior: 'Asesor Independiente en Ecuador • Producto 100% Original',
-    tituloPrincipal:
-      'Apoya tus defensas y tu energía todos los días con Immunocal',
+    tituloPrincipal: 'Más salud y energía para tu día a día con Immunocal',
     subtitulo:
-      'Proteína de suero sin desnaturalizar (9 g por sobre de 10 g) que ayuda a tu cuerpo a producir glutatión. Recibe orientación gratuita y despacho desde los centros oficiales de Immunotec en Ecuador a las 24 provincias.',
+      'Cada sobre trae 9 g de proteína de suero sin desnaturalizar que tu cuerpo usa para fabricar su propio glutatión. Te asesoro gratis y tu pedido sale de los centros oficiales de Immunotec en Ecuador.',
     textoBotonPrimario: 'Pedir asesoría por WhatsApp',
     textoBotonSecundario: 'Hacer test de 30 segundos',
     sellosConfianza: [
@@ -191,56 +197,60 @@ export const configuracionSitio: ConfiguracionSitio = {
   },
 
   problemas: {
-    titulo: 'El estrés cotidiano reduce tus niveles de glutatión',
+    titulo: 'Tu glutatión baja con los años y con el estrés diario',
     subtitulo:
-      'El ritmo diario, el desgaste físico y el paso de los años disminuyen de forma natural la cantidad de glutatión que producen tus células.',
+      'Tu cuerpo fabrica menos glutatión a medida que envejeces, sobre todo después de los 40, y el estrés oxidativo de cada día (mal descanso, tensión, ejercicio intenso, contaminación) lo consume más rápido.',
     tarjetas: [
       {
-        titulo: 'Desgaste y cansancio acumulado',
-        descripcion:
-          'Jornadas largas, poco descanso y estrés diario te quitan energía y dificultan mantener un buen ritmo durante la semana.',
+        formato: 'dato',
+        cifra: '−46 %',
+        texto:
+          'En un estudio con adultos sanos, las personas mayores tenían casi la mitad de glutatión en sus glóbulos rojos que los adultos jóvenes.',
+        fuente: 'Sekhar y col., American Journal of Clinical Nutrition, 2011',
       },
       {
-        titulo: 'Defensas expuestas todos los días',
+        formato: 'subtitulo',
+        titulo: 'Jornadas largas, poco descanso',
         descripcion:
-          'Tu sistema inmunológico necesita proteína y nutrientes clave de forma constante para responder bien frente al desgaste cotidiano.',
+          'Dormir mal y vivir con prisa aumenta el estrés oxidativo, y tu cuerpo gasta más glutatión para compensarlo.',
       },
       {
-        titulo: 'Cambios a partir de los 35–40 años',
+        formato: 'subtitulo',
+        titulo: 'Si entrenas fuerte',
         descripcion:
-          'Con el paso de los años baja la producción natural de glutatión y se vuelve más importante cuidar la fuerza, la energía y la masa muscular.',
+          'El ejercicio intenso también genera estrés oxidativo. Recuperarte bien depende de la proteína y de los nutrientes que le des a tu cuerpo.',
       },
       {
-        titulo: 'Recuperación física exigente',
-        descripcion:
-          'Si entrenas o tienes un trabajo físicamente demandante, tu cuerpo necesita proteína de calidad para recuperarse entre sesiones.',
+        formato: 'parrafo',
+        texto:
+          'Después de los 40 muchas personas notan que les cuesta más recuperarse de una mala noche o de una gripe. Parte de eso tiene que ver con que el cuerpo ya no fabrica glutatión al mismo ritmo que antes.',
       },
     ],
   },
 
   ciencia: {
     etiqueta: 'Investigación originada en la Universidad McGill',
-    titulo: 'Ciencia aplicada a tu alimentación diaria',
+    titulo: 'Immunocal le da a tu cuerpo lo que necesita para fabricar su propio glutatión',
     descripcion:
-      'Formulado con ingredientes estudiados en publicaciones médicas como el PDR y el CPS. A partir de las investigaciones iniciadas en la Universidad McGill (Montreal, Canadá) por el Dr. Gustavo Bounous, cada sobre de 10 g aporta 9 g de proteína de suero sin desnaturalizar con cisteína enlazada para que tu cuerpo produzca glutatión.',
+      'Tomar glutatión en cápsulas sirve de poco: la mayor parte se degrada en la digestión antes de llegar a tus células. Immunocal funciona de otra forma. Es un precursor natural de glutatión: aporta cisteína enlazada, protegida dentro de la proteína de suero sin desnaturalizar, para que tus propias células lo produzcan. Cada sobre de 10 g contiene 9 g de esa proteína.',
     puntos: [
       {
         cifra: 'McGill',
-        etiqueta: 'Origen en investigación universitaria',
+        etiqueta: 'Universidad McGill, Montreal (Canadá)',
         detalle:
-          'Fórmula derivada de los estudios iniciados en la Universidad McGill (Montreal, Canadá) por el Dr. Gustavo Bounous sobre proteína de suero sin desnaturalizar.',
+          'La investigación que dio origen a Immunocal la inició el Dr. Gustavo Bounous en la Universidad McGill.',
       },
       {
-        cifra: 'PDR y CPS',
-        etiqueta: 'Presencia en referencias médicas',
+        cifra: 'PDR',
+        etiqueta: 'Physicians’ Desk Reference (EE. UU.)',
         detalle:
-          'Formulado con ingredientes estudiados en publicaciones médicas como el Physicians’ Desk Reference (PDR) de EE. UU. y el CPS de Canadá.',
+          'Immunocal aparece en el PDR, la referencia de productos que consultan los médicos en Estados Unidos.',
       },
       {
-        cifra: '9 g / 10 g',
-        etiqueta: 'Proteína sin desnaturalizar por sobre',
+        cifra: 'CPS',
+        etiqueta: 'Compendium of Pharmaceuticals and Specialties (Canadá)',
         detalle:
-          'Cada sobre de 10 g entrega 9 g de proteína de suero rica en cisteína enlazada, sin estimulantes artificiales, pensada para uso diario.',
+          'También figura en el CPS, el compendio de referencia que usan médicos y farmacéuticos en Canadá.',
       },
     ],
   },
@@ -251,18 +261,17 @@ export const configuracionSitio: ConfiguracionSitio = {
       categoria: 'principal',
       nombre: 'Immunocal Regular',
       etiqueta: 'Fórmula Clásica (Caja Azul)',
+      paraQuien: 'Para familias que empiezan',
       insigniaImagen: 'Más vendido',
       imagenPrincipal: '/imagenes/productos/regular-caja.webp',
       imagenSecundaria: '/imagenes/productos/regular-sobre.webp',
-      textoAlternativo: 'Caja y sobre de Immunocal Regular precursor de glutatión',
+      textoAlternativo: 'Caja y sobre de Immunocal Regular',
       resumen:
-        'La opción práctica para empezar cada mañana: 9 g de proteína de suero sin desnaturalizar por sobre de 10 g, fácil de mezclar en frío para apoyar tus defensas todos los días.',
-      casoReal:
-        'Ana, 42 años, mezcla un sobre en su vaso mezclador con agua fría antes de salir al trabajo porque busca apoyar sus defensas y sostener su energía durante jornadas largas sin estimulantes.',
+        'Un sobre en la mañana con agua fría o jugo, lo agitas y listo. Es la forma más sencilla de empezar y la que toma casi toda la familia.',
       beneficios: [
-        'Aporta 9 g de proteína de suero sin desnaturalizar por sobre de 10 g.',
-        'Entrega cisteína enlazada para que tu cuerpo produzca glutatión de forma natural.',
-        'Fácil de sumar al desayuno diario en jóvenes y adultos.',
+        '9 g de proteína de suero sin desnaturalizar por sobre.',
+        'Apoya tus defensas todos los días.',
+        'Sin sabor fuerte: se mezcla fácil con agua o jugo.',
       ],
       mensajeWhatsapp:
         'Hola, quiero información y precio en Ecuador de Immunocal Regular (Caja Azul).',
@@ -271,19 +280,18 @@ export const configuracionSitio: ConfiguracionSitio = {
       id: 'platinum',
       categoria: 'principal',
       nombre: 'Immunocal Platinum',
-      etiqueta: 'Para quienes quieren sentirse con más energía',
+      etiqueta: 'Con minerales CMP y RMF',
+      paraQuien: 'Para quienes ya tienen más de 35',
       imagenPrincipal: '/imagenes/productos/platinum-caja.webp',
       imagenSecundaria: '/imagenes/productos/platinum-sobre.webp',
       textoAlternativo:
         'Caja y sobre de Immunocal Platinum con minerales moduladores',
       resumen:
-        'Para mantener tu vitalidad después de los 35: suma minerales moduladores (CMP y RMF) a la proteína de suero sin desnaturalizar para acompañar tu ritmo diario con mayor respaldo.',
-      casoReal:
-        'Carlos, 54 años, cambió a Platinum cuando notó que le costaba más sostener el ritmo entre semana; valora que combine proteína precursora de glutatión con minerales pensados para su edad.',
+        'La misma proteína de Immunocal Regular con minerales moduladores (CMP y RMF). Está pensado para cuidar tu vitalidad, tu energía y tus huesos a medida que pasan los años.',
       beneficios: [
-        'Conserva la proteína de suero sin desnaturalizar como base precursora de glutatión.',
-        'Incorpora minerales moduladores (CMP y RMF) orientados al equilibrio ácido-base.',
-        'Pensado para mantener tu vitalidad, fuerza y cuidado óseo después de los 35 años.',
+        'Proteína de suero sin desnaturalizar más minerales CMP y RMF.',
+        'Ayuda a mantener el equilibrio ácido-base del cuerpo.',
+        'Apoya la energía diaria y la salud ósea después de los 35.',
       ],
       mensajeWhatsapp:
         'Hola, quiero información y precio en Ecuador de Immunocal Platinum.',
@@ -293,18 +301,17 @@ export const configuracionSitio: ConfiguracionSitio = {
       id: 'sport',
       categoria: 'principal',
       nombre: 'Immunocal Sport',
-      etiqueta: 'Rendimiento y Recuperación',
+      etiqueta: 'Con Nitro Boost',
+      paraQuien: 'Para deportistas y rutinas exigentes',
       imagenPrincipal: '/imagenes/productos/sport-caja.webp',
       imagenSecundaria: '/imagenes/productos/sport-sobre.webp',
       textoAlternativo: 'Caja y sobre de Immunocal Sport para rendimiento físico',
       resumen:
-        'Fórmula directa para entrenamientos exigentes: une la proteína precursora de glutatión con precursores de óxido nítrico (Nitro Boost) y extracto de cereza ácida para responder mejor antes y después de entrenar.',
-      casoReal:
-        'Mateo, 29 años, entrena cinco días a la semana y toma Sport en su rutina para sostener el rendimiento y llegar con menos fatiga muscular a la siguiente sesión.',
+        'Entrenas duro, recupérate mejor. Proteína de suero sin desnaturalizar con Nitro Boost (precursores de óxido nítrico) y extracto de cereza ácida.',
       beneficios: [
-        'Integra precursores de óxido nítrico (Nitro Boost) para apoyar el flujo de nutrientes al entrenar.',
-        'Incluye extracto de cereza ácida orientado a la recuperación muscular post-ejercicio.',
-        'Mantiene el apoyo a tus defensas y la proteína de suero sin desnaturalizar.',
+        'Nitro Boost para apoyar el flujo de nutrientes mientras entrenas.',
+        'Cereza ácida para la recuperación muscular.',
+        'La misma proteína que cuida tus defensas.',
       ],
       mensajeWhatsapp:
         'Hola, quiero información y precio en Ecuador de Immunocal Sport.',
@@ -314,19 +321,18 @@ export const configuracionSitio: ConfiguracionSitio = {
       categoria: 'potenciador',
       nombre: 'Immunocal Optimizer',
       etiqueta: 'Rojos y Verdes • Superalimento',
+      paraQuien: 'Para quienes no alcanzan a comer suficientes frutas y verduras',
       imagenPrincipal: '/imagenes/productos/optimizer-caja.webp',
       imagenSecundaria: '/imagenes/productos/optimizer-sobre.webp',
       textoAlternativo: 'Caja y sobre de Immunocal Optimizer Rojos y Verdes',
       presentacion:
         '30 sobres de 6 g c/u (180 g) • Sabor cítrico frutos del bosque',
       resumen:
-        'El complemento vegetal para tu sobre diario de Immunocal: combina extracto de semillas de brócoli con más de 50 frutas y vegetales en un sabor cítrico fácil de tomar.',
-      casoReal:
-        'Lucía, 38 años, añade un sobre de Rojos y Verdes junto a su Immunocal de la mañana porque sus horarios no siempre le permiten comer suficientes frutas y vegetales frescos.',
+        'Sabe a frutos del bosque y se mezcla en el mismo vaso que tu Immunocal, así la toma de la mañana se vuelve algo que dan ganas de tomar. Lleva extracto de semillas de brócoli y más de 50 frutas y vegetales.',
       beneficios: [
-        'Suma fitonutrientes de más de 50 frutas y vegetales seleccionados en cada sobre.',
-        'Incluye extracto de semillas de brócoli como complemento antioxidante diario.',
-        'Se mezcla directo con tu sobre de Immunocal y mejora el sabor de la toma matutina.',
+        'Fitonutrientes de más de 50 frutas y vegetales.',
+        'Extracto de semillas de brócoli.',
+        'Mejora el sabor de tu sobre diario de Immunocal.',
       ],
       mensajeWhatsapp:
         'Hola, quiero información sobre Immunocal Optimizer (Rojos y Verdes) en Ecuador.',
@@ -336,18 +342,17 @@ export const configuracionSitio: ConfiguracionSitio = {
       categoria: 'potenciador',
       nombre: 'Optimizer Performance',
       etiqueta: 'Energía Saludable • Catalizador Nrf2™',
+      paraQuien: 'Para tardes largas de trabajo o estudio',
       imagenPrincipal: '/imagenes/productos/performance-caja.webp',
       imagenSecundaria: '/imagenes/productos/performance-sobre.webp',
       textoAlternativo: 'Caja y sobres de Optimizer Performance',
       presentacion: '14 sobres prácticos',
       resumen:
-        'Pensado para complementar tu rutina en días largos de trabajo o estudio: combina Catalizador Nrf2™ con extractos de té verde, semilla de café verde y guaraná en sobres listos para llevar.',
-      casoReal:
-        'Diego, 34 años, lleva un sobre en su mochila para media tarde cuando tiene entregas o viajes largos y quiere mantener enfoque sin depender de bebidas energizantes con exceso de azúcar.',
+        'Es el sobre que guardas en la mochila para media tarde, cuando el día todavía no termina y no quieres otra taza de café. Combina Catalizador Nrf2™ con té verde, semilla de café verde y guaraná.',
       beneficios: [
-        'Aporta energía sostenida a partir de té verde, semilla de café verde y guaraná.',
-        'Incluye Catalizador Nrf2™ para complementar tu toma diaria de Immunocal.',
-        'Formato de 14 sobres individuales práctico para oficina, viaje o gimnasio.',
+        'Energía a partir de té verde, café verde y guaraná.',
+        'Catalizador Nrf2™ para complementar tu Immunocal.',
+        'Sobres individuales para la oficina, el viaje o el gimnasio.',
       ],
       mensajeWhatsapp:
         'Hola, quiero información sobre Optimizer Performance (14 sobres) en Ecuador.',
@@ -366,7 +371,7 @@ export const configuracionSitio: ConfiguracionSitio = {
       },
       {
         id: 'energia-madurez',
-        texto: 'Para mantener tu vitalidad después de los 35',
+        texto: 'Mantener mi vitalidad después de los 35',
         productoRecomendado: 'platinum',
       },
       {
@@ -399,34 +404,39 @@ export const configuracionSitio: ConfiguracionSitio = {
     {
       pregunta: '¿Cómo sé que el producto es 100% original?',
       respuesta:
-        'Todos los pedidos se gestionan y despachan directamente desde los centros de distribución oficiales de Immunotec en Ecuador. Recibes tus cajas completamente selladas de fábrica, con número de lote, fecha de caducidad vigentes y Notificación Sanitaria ARCSA.',
+        'Todos los pedidos salen de los centros de distribución oficiales de Immunotec en Ecuador. Recibes las cajas selladas de fábrica, con número de lote, fecha de caducidad vigente y Notificación Sanitaria ARCSA.',
     },
     {
-      pregunta: '¿Realizan envíos a todo el Ecuador?',
+      pregunta: '¿Cómo se prepara para no dañar la proteína?',
       respuesta:
-        'Sí. Los pedidos salen directamente desde los centros de distribución oficiales de Immunotec en Ecuador hacia las 24 provincias (Costa, Sierra, Amazonía y Galápagos) mediante courier autorizado, con número de guía para rastrear tu paquete.',
+        'Mezcla el sobre en un vaso mezclador o en un frasco con tapa, con agua o jugo frío o a temperatura ambiente, y agítalo. No uses licuadora ni líquidos calientes: el calor y el batido fuerte desnaturalizan la proteína. Tómalo apenas lo prepares.',
+    },
+    {
+      pregunta: '¿Cuánto demora el envío dentro de Ecuador?',
+      respuesta:
+        'A las ciudades principales suele llegar en [EDITAR: días hábiles] desde que se confirma el pago. A zonas rurales y a Galápagos puede tardar un poco más. Siempre recibes número de guía para rastrear tu paquete.',
+    },
+    {
+      pregunta: '¿Qué formas de pago aceptan?',
+      respuesta:
+        '[EDITAR: formas de pago aceptadas]. Si prefieres pagar con tarjeta, también puedes comprar directo en la tienda oficial de Immunotec desde el enlace de esta página.',
     },
     {
       pregunta:
         '¿Cuál es la diferencia entre Immunocal Regular, Platinum y Sport?',
       respuesta:
-        'Immunocal Regular es la fórmula clásica de 9 g de proteína sin desnaturalizar por sobre de 10 g para apoyar tus defensas cada día. Immunocal Platinum añade minerales moduladores (CMP y RMF) para mantener tu vitalidad después de los 35. Immunocal Sport integra precursores de óxido nítrico (Nitro Boost) y extracto de cereza ácida para quienes entrenan y buscan mejor recuperación física.',
-    },
-    {
-      pregunta: '¿Cómo se prepara y consume Immunocal?',
-      respuesta:
-        'Se mezcla en un vaso mezclador con líquido frío o a temperatura ambiente (agua o jugo natural), nunca con líquidos calientes ni en licuadora para no desnaturalizar la proteína. Al adquirirlo te envío una guía clara de preparación.',
+        'Regular es la fórmula clásica, con 9 g de proteína sin desnaturalizar por sobre. Platinum añade minerales moduladores (CMP y RMF) y está pensado para mayores de 35. Sport suma Nitro Boost y extracto de cereza ácida para quienes entrenan.',
     },
     {
       pregunta: '¿Immunocal es un medicamento?',
       respuesta:
-        'No. Immunocal es un suplemento alimenticio a base de aislado de proteína de suero de leche sin desnaturalizar. No sustituye una alimentación equilibrada ni el seguimiento o tratamiento indicado por un profesional de la salud.',
+        'No. Immunocal es un suplemento alimenticio a base de proteína de suero de leche sin desnaturalizar. No reemplaza una alimentación equilibrada ni el tratamiento que te indique tu médico.',
     },
     {
       pregunta:
         '¿Cómo puedo conocer los precios actuales y promociones en Ecuador?',
       respuesta:
-        'Toca cualquiera de los botones de WhatsApp en esta página y te compartiré la lista de precios vigentes en Ecuador, paquetes disponibles y opciones de compra preferente sin compromiso.',
+        'Escríbeme por WhatsApp desde cualquier botón de esta página y te envío los precios vigentes, los paquetes disponibles y las opciones de compra preferente.',
     },
   ],
 

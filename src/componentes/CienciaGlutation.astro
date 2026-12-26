@@ -5,57 +5,39 @@ const { ciencia } = configuracionSitio;
 ---
 
 <section id="ciencia" class="seccion-espaciada bg-white">
-  <div class="contenedor-principal">
-    <div class="grid items-center gap-10 lg:grid-cols-12">
-      <!-- Explicación clara del respaldo científico -->
-      <div class="lg:col-span-6">
-        <span class="etiqueta-confianza">
-          {ciencia.etiqueta}
-        </span>
+  <div class="contenedor-principal grid items-center gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <span class="etiqueta-confianza">
+        {ciencia.etiqueta}
+      </span>
 
-        <h2 class="titulo-seccion mt-4">
-          {ciencia.titulo}
-        </h2>
+      <h2 class="titulo-seccion mt-4">
+        {ciencia.titulo}
+      </h2>
 
-        <p class="subtitulo-seccion leading-relaxed">
-          {ciencia.descripcion}
-        </p>
+      <p class="subtitulo-seccion leading-relaxed">
+        {ciencia.descripcion}
+      </p>
+    </div>
 
-        <div
-          class="mt-6 rounded-2xl border border-cian-cientifico/30 bg-cian-cientifico/5 p-5"
-        >
-          <p class="text-sm font-semibold text-azul-marino">
-            Por qué un precursor es más efectivo que tomar glutatión directo
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-texto-secundario">
-            El glutatión en cápsulas suele descomponerse durante la digestión
-            antes de llegar a tus células. Cada sobre de 10 g de Immunocal
-            aporta 9 g de proteína de suero sin desnaturalizar con cisteína
-            enlazada para que tu propio organismo lo sintetice de forma natural.
-          </p>
-        </div>
-      </div>
-
-      <!-- Cifras clave en formato limpio y escaneable -->
-      <div class="grid gap-4 sm:grid-cols-3 lg:col-span-6 lg:grid-cols-1">
-        {
-          ciencia.puntos.map((punto) => (
-            <article class="flex flex-col gap-1 rounded-2xl border border-borde-suave bg-fondo-suave p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-5">
-              <span class="text-2xl font-extrabold text-cian-cientifico sm:text-3xl lg:min-w-36">
-                {punto.cifra}
-              </span>
-              <div>
-                <h3 class="text-base font-bold text-azul-marino">
-                  {punto.etiqueta}
-                </h3>
-                <p class="mt-1 text-sm leading-relaxed text-texto-secundario">
-                  {punto.detalle}
-                </p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
+    <div class="grid gap-4 sm:grid-cols-3 lg:col-span-6 lg:grid-cols-1">
+      {
+        ciencia.puntos.map((punto) => (
+          <article class="flex flex-col gap-1 rounded-2xl border border-borde-suave bg-fondo-suave p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-5">
+            <span class="text-2xl font-extrabold text-cian-cientifico sm:text-3xl lg:min-w-28">
+              {punto.cifra}
+            </span>
+            <div>
+              <h3 class="text-base font-bold text-azul-marino">
+                {punto.etiqueta}
+              </h3>
+              <p class="mt-1 text-sm leading-relaxed text-texto-secundario">
+                {punto.detalle}
+              </p>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
