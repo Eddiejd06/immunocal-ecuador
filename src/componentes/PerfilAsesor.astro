@@ -2,14 +2,17 @@
 import { configuracionSitio } from '../datos/configuracionSitio';
 import { construirEnlaceWhatsapp } from '../utilidades/whatsapp';
 
-const { asesor } = configuracionSitio;
+const { asesor, respaldoEcuador } = configuracionSitio;
 
 const enlaceWhatsappAsesor = construirEnlaceWhatsapp(
   asesor.telefonoWhatsapp,
   asesor.mensajeGeneralWhatsapp
 );
 
-// Obtiene iniciales del nombre del asesor para el avatar por defecto
+// Limpia espacios y guiones para construir un enlace tel: válido
+const enlaceTelefono = `tel:${asesor.telefonoLlamadas.replace(/[^+\d]/g, '')}`;
+
+// Obtiene iniciales del nombre del asesor como respaldo visual si aún no existe /imagenes/asesor.webp
 const inicialesAsesor = asesor.nombre
   .split(' ')
   .filter(Boolean)
@@ -21,79 +24,168 @@ const inicialesAsesor = asesor.nombre
 <section id="asesor" class="seccion-espaciada bg-fondo-suave">
   <div class="contenedor-principal">
     <div
-      class="overflow-hidden rounded-3xl border border-borde-suave bg-white shadow-sm"
+      class="grid overflow-hidden rounded-3xl border border-borde-suave bg-white shadow-sm lg:grid-cols-12"
     >
-      <div class="grid lg:grid-cols-12">
-        <!-- Columna izquierda: identidad visual del asesor -->
+      <!-- Columna izquierda: foto real del asesor con respaldo elegante -->
+      <div
+        class="flex flex-col justify-center bg-azul-marino p-8 text-white lg:col-span-5 lg:p-10"
+      >
         <div
-          class="flex flex-col justify-center bg-azul-marino p-8 text-white lg:col-span-5 lg:p-10"
+          class="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-2 border-cian-cientifico bg-white/10 text-2xl font-extrabold text-white"
         >
-          <div
-            class="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-cian-cientifico bg-white/10 text-2xl font-extrabold text-white"
-            aria-hidden="true"
-          >
-            {inicialesAsesor || 'EC'}
-          </div>
-
-          <p class="mt-5 text-xs font-semibold tracking-wider text-cian-cientifico uppercase">
-            Atención directa y personalizada
-          </p>
-          <h2 class="mt-2 text-2xl font-bold sm:text-3xl">
-            {asesor.nombre}
-          </h2>
-          <p class="mt-1 text-sm font-medium text-slate-200">
-            {asesor.titulo}
-          </p>
-          <p class="mt-3 text-xs text-slate-300">
-            {asesor.ciudadBase}
-          </p>
+          <span aria-hidden="true">{inicialesAsesor || 'EC'}</span>
+          <img
+            src={asesor.fotoAsesor}
+            alt={`Foto de ${asesor.nombre}, ${asesor.titulo}`}
+            loading="lazy"
+            decoding="async"
+            class="foto-asesor absolute inset-0 h-full w-full object-cover"
+          />
         </div>
 
-        <!-- Columna derecha: propuesta de acompañamiento y garantías -->
-        <div class="p-8 lg:col-span-7 lg:p-10">
-          <h3 class="text-xl font-bold text-azul-marino sm:text-2xl">
-            Compra con respaldo real y asesoría sin costo
-          </h3>
-          <p class="mt-3 text-sm leading-relaxed text-texto-secundario sm:text-base">
-            {asesor.descripcionCorta}
-          </p>
-
-          <ul class="mt-6 space-y-3">
-            {
-              asesor.garantias.map((garantia) => (
-                <li class="flex items-start gap-3 text-sm text-texto-principal">
-                  <svg
-                    class="mt-0.5 h-5 w-5 shrink-0 text-cian-cientifico"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{garantia}</span>
-                </li>
-              ))
-            }
-          </ul>
-
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href={enlaceWhatsappAsesor}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="boton-primario w-full sm:w-auto"
-            >
-              Hablar directamente por WhatsApp
-            </a>
-          </div>
-        </div>
+        <p class="mt-5 text-xs font-semibold tracking-wider text-cian-cientifico uppercase">
+          Atención directa y personalizada
+        </p>
+        <h2 class="mt-2 text-2xl font-bold sm:text-3xl">
+          {asesor.nombre}
+        </h2>
+        <p class="mt-1 text-sm font-medium text-slate-200">
+          {asesor.titulo}
+        </p>
+        <p class="mt-3 text-xs text-slate-300">
+          {asesor.ciudadBase}
+        </p>
       </div>
+
+      <!-- Columna derecha: propuesta de acompañamiento, contacto directo y testimonio -->
+      <div class="p-8 lg:col-span-7 lg:p-10">
+        <h3 class="text-xl font-bold text-azul-marino sm:text-2xl">
+          Atención directa desde Quevedo para todo el Ecuador
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-texto-secundario sm:text-base">
+          {asesor.descripcionCorta}
+        </p>
+
+        <ul class="mt-6 space-y-3">
+          {
+            asesor.garantias.map((garantia) => (
+              <li class="flex items-start gap-3 text-sm text-texto-principal">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-cian-cientifico"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span>{garantia}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <!-- Botones de contacto directo: WhatsApp + llamada telefónica -->
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href={enlaceWhatsappAsesor}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="boton-primario w-full sm:w-auto"
+          >
+            Hablar por WhatsApp
+          </a>
+          <a
+            href={enlaceTelefono}
+            class="boton-secundario w-full sm:w-auto"
+          >
+            Llamar: {asesor.telefonoLlamadas}
+          </a>
+        </div>
+
+        <!-- Tarjeta de testimonio -->
+        <figure class="mt-8 rounded-2xl border border-borde-suave bg-fondo-suave p-5">
+          <p class="text-xs font-semibold tracking-wider text-cian-cientifico uppercase">
+            Experiencia de cliente
+          </p>
+          <blockquote class="mt-2 text-sm leading-relaxed text-texto-principal italic sm:text-base">
+            “{asesor.testimonio.cita}”
+          </blockquote>
+          <figcaption class="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-texto-secundario">
+            <span class="font-bold text-azul-marino">
+              {asesor.testimonio.nombre}
+            </span>
+            <span aria-hidden="true">•</span>
+            <span>{asesor.testimonio.ciudad}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Elementos reales de confianza en Ecuador -->
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      <article class="rounded-2xl border border-borde-suave bg-white p-5 shadow-xs">
+        <p class="text-xs font-semibold tracking-wider text-cian-cientifico uppercase">
+          Despacho oficial
+        </p>
+        <h3 class="mt-1.5 text-base font-bold text-azul-marino">
+          Centros de distribución en Ecuador
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-texto-secundario">
+          {respaldoEcuador.referenciaDespacho}
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-borde-suave bg-white p-5 shadow-xs">
+        <p class="text-xs font-semibold tracking-wider text-cian-cientifico uppercase">
+          Respaldo de compra
+        </p>
+        <h3 class="mt-1.5 text-base font-bold text-azul-marino">
+          Garantía y política de devolución
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-texto-secundario">
+          {respaldoEcuador.garantiaDevolucion}
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-borde-suave bg-white p-5 shadow-xs">
+        <p class="text-xs font-semibold tracking-wider text-cian-cientifico uppercase">
+          Respaldo regulatorio Ecuador
+        </p>
+        <h3 class="mt-1.5 text-base font-bold text-azul-marino">
+          Notificación Sanitaria ARCSA
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-texto-secundario">
+          {respaldoEcuador.notaArcsa}
+        </p>
+        {
+          respaldoEcuador.registroArcsa && (
+            <p class="mt-2.5 rounded-lg bg-fondo-suave px-3 py-1.5 text-xs font-medium text-azul-marino">
+              Registro ARCSA: {respaldoEcuador.registroArcsa}
+            </p>
+          )
+        }
+      </article>
     </div>
   </div>
 </section>
+
+<script>
+  const fotoAsesor = document.querySelector<HTMLImageElement>('.foto-asesor');
+
+  if (fotoAsesor) {
+    const ocultarSiFalla = () => {
+      fotoAsesor.classList.add('hidden');
+    };
+
+    fotoAsesor.addEventListener('error', ocultarSiFalla);
+    if (fotoAsesor.complete && fotoAsesor.naturalWidth === 0) {
+      ocultarSiFalla();
+    }
+  }
+</script>

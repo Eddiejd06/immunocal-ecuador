@@ -18,8 +18,10 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
         Compara las presentaciones de Immunocal
       </h2>
       <p class="subtitulo-seccion">
-        Todas se despachan selladas desde bodega oficial. Toca la opción que te
-        interese para consultar disponibilidad, paquetes y promociones por WhatsApp.
+        Todas las cajas salen selladas desde los centros de distribución
+        oficiales de Immunotec en Ecuador hacia las 24 provincias. Elige la
+        opción que te interese para consultar disponibilidad y paquetes por
+        WhatsApp.
       </p>
     </div>
 
@@ -35,7 +37,7 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
           return (
             <article
               class:list={[
-                'tarjeta-producto relative',
+                'tarjeta-producto',
                 producto.destacado
                   ? 'border-2 border-cian-cientifico ring-4 ring-cian-cientifico/10'
                   : '',
@@ -53,7 +55,7 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                     {producto.imagenSecundaria ? (
                       <button
                         type="button"
-                        class="galeria-producto group relative flex h-56 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-borde-suave/80 bg-gradient-to-b from-fondo-suave to-white p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cian-cientifico sm:h-60"
+                        class="galeria-producto group relative flex h-56 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-borde-suave/80 bg-gradient-to-b from-fondo-suave to-white p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-cian-cientifico sm:h-60"
                         data-galeria-producto
                         data-mostrar-secundaria="false"
                         aria-pressed="false"
@@ -98,18 +100,16 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                   </div>
                 )}
 
-                <div class="flex items-center justify-between gap-2">
-                  <span
-                    class:list={[
-                      'inline-flex rounded-full px-3 py-1 text-xs font-semibold',
-                      producto.destacado
-                        ? 'bg-azul-marino text-white'
-                        : 'bg-cian-cientifico/10 text-azul-marino',
-                    ]}
-                  >
-                    {producto.etiqueta}
-                  </span>
-                </div>
+                <span
+                  class:list={[
+                    'inline-flex rounded-full px-3 py-1 text-xs font-semibold',
+                    producto.destacado
+                      ? 'bg-azul-marino text-white'
+                      : 'bg-cian-cientifico/10 text-azul-marino',
+                  ]}
+                >
+                  {producto.etiqueta}
+                </span>
 
                 <h3 class="mt-4 text-2xl font-bold text-azul-marino">
                   {producto.nombre}
@@ -119,12 +119,12 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                   {producto.resumen}
                 </p>
 
-                <div class="mt-4 rounded-xl bg-fondo-suave p-3.5">
+                <div class="mt-4 rounded-xl border border-borde-suave/70 bg-fondo-suave p-3.5">
                   <p class="text-xs font-semibold tracking-wide text-azul-marino uppercase">
-                    Ideal para
+                    En la práctica
                   </p>
-                  <p class="mt-1 text-sm text-texto-secundario">
-                    {producto.idealPara}
+                  <p class="mt-1.5 text-sm leading-relaxed text-texto-secundario italic">
+                    “{producto.casoReal}”
                   </p>
                 </div>
 
@@ -175,9 +175,9 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
             <span class="etiqueta-confianza">
               Complementos y potenciadores
             </span>
-            <h3 class="mt-3 text-xl font-bold text-azul-marino sm:text-2xl">
+            <p class="mt-3 text-xl font-bold text-azul-marino sm:text-2xl">
               Potencia tu rutina con la línea Optimizer
-            </h3>
+            </p>
             <p class="mt-2 text-sm text-texto-secundario sm:text-base">
               Superalimentos y energía saludable diseñados para complementar tu
               consumo diario de Immunocal.
@@ -192,7 +192,7 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
               );
 
               return (
-                <article class="tarjeta-producto relative">
+                <article class="tarjeta-producto">
                   <div>
                     {producto.imagenPrincipal && (
                       <div class="relative mb-5">
@@ -205,7 +205,7 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                         {producto.imagenSecundaria ? (
                           <button
                             type="button"
-                            class="galeria-producto group relative flex h-56 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-borde-suave/80 bg-gradient-to-b from-fondo-suave to-white p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cian-cientifico sm:h-60"
+                            class="galeria-producto group relative flex h-56 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-borde-suave/80 bg-gradient-to-b from-fondo-suave to-white p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-cian-cientifico sm:h-60"
                             data-galeria-producto
                             data-mostrar-secundaria="false"
                             aria-pressed="false"
@@ -254,9 +254,9 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                       {producto.etiqueta}
                     </span>
 
-                    <h4 class="mt-4 text-2xl font-bold text-azul-marino">
+                    <h3 class="mt-4 text-2xl font-bold text-azul-marino">
                       {producto.nombre}
-                    </h4>
+                    </h3>
 
                     {producto.presentacion && (
                       <p class="mt-1 text-xs font-medium text-texto-secundario">
@@ -268,12 +268,12 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
                       {producto.resumen}
                     </p>
 
-                    <div class="mt-4 rounded-xl bg-fondo-suave p-3.5">
+                    <div class="mt-4 rounded-xl border border-borde-suave/70 bg-fondo-suave p-3.5">
                       <p class="text-xs font-semibold tracking-wide text-azul-marino uppercase">
-                        Ideal para
+                        En la práctica
                       </p>
-                      <p class="mt-1 text-sm text-texto-secundario">
-                        {producto.idealPara}
+                      <p class="mt-1.5 text-sm leading-relaxed text-texto-secundario italic">
+                        “{producto.casoReal}”
                       </p>
                     </div>
 
@@ -323,7 +323,7 @@ const productosPotenciadores = productos.filter((p) => p.categoria === 'potencia
       asesor.enlaceTiendaOficial && (
         <div class="mt-10 text-center">
           <p class="text-sm text-texto-secundario">
-            ¿Prefieres comprar directamente en línea con tarjeta?
+            Compra directamente en línea con tarjeta en la tienda oficial de Immunotec.
           </p>
           <a
             href={asesor.enlaceTiendaOficial}

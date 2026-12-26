@@ -2,13 +2,14 @@
 import { configuracionSitio } from '../datos/configuracionSitio';
 import { construirEnlaceWhatsapp } from '../utilidades/whatsapp';
 
-const { asesor, navegacion, pieDePagina } = configuracionSitio;
+const { asesor, navegacion, pieDePagina, respaldoEcuador } = configuracionSitio;
 const anioActual = new Date().getFullYear();
 
 const enlaceWhatsappPie = construirEnlaceWhatsapp(
   asesor.telefonoWhatsapp,
   asesor.mensajeGeneralWhatsapp
 );
+const enlaceTelefonoPie = `tel:${asesor.telefonoLlamadas.replace(/[^+\d]/g, '')}`;
 ---
 
 <footer class="border-t border-borde-suave bg-azul-marino text-slate-200">
@@ -22,7 +23,8 @@ const enlaceWhatsappPie = construirEnlaceWhatsapp(
         </p>
         <p class="mt-3 text-sm leading-relaxed text-slate-300">
           {asesor.ciudadBase}. Producto 100% original sellado con despacho
-          directo desde bodega oficial.
+          directo desde los centros de distribución oficiales de Immunotec en
+          Ecuador.
         </p>
       </div>
 
@@ -56,14 +58,22 @@ const enlaceWhatsappPie = construirEnlaceWhatsapp(
           Escríbeme para conocer precios vigentes, paquetes y tiempos de entrega
           en tu provincia.
         </p>
-        <a
-          href={enlaceWhatsappPie}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="boton-primario mt-4 w-full sm:w-auto"
-        >
-          Escribir por WhatsApp
-        </a>
+        <div class="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href={enlaceWhatsappPie}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="boton-primario w-full sm:w-auto"
+          >
+            Escribir por WhatsApp
+          </a>
+          <a
+            href={enlaceTelefonoPie}
+            class="inline-flex items-center justify-center rounded-xl border border-white/25 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            {asesor.telefonoLlamadas}
+          </a>
+        </div>
       </div>
     </div>
 
@@ -77,6 +87,14 @@ const enlaceWhatsappPie = construirEnlaceWhatsapp(
         <strong class="text-white">Aviso de bienestar:</strong>
         {' '}{pieDePagina.avisoBienestar}
       </p>
+      {
+        respaldoEcuador.registroArcsa && (
+          <p>
+            <strong class="text-white">Notificación Sanitaria ARCSA (Ecuador):</strong>
+            {' '}{respaldoEcuador.registroArcsa}
+          </p>
+        )
+      }
       <p class="pt-2 text-slate-400">
         © {anioActual} {asesor.nombre} — Consultor Independiente de Immunotec en Ecuador.
       </p>

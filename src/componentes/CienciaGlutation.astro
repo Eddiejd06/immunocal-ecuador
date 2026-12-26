@@ -25,13 +25,13 @@ const { ciencia } = configuracionSitio;
           class="mt-6 rounded-2xl border border-cian-cientifico/30 bg-cian-cientifico/5 p-5"
         >
           <p class="text-sm font-semibold text-azul-marino">
-            ¿Por qué no basta con tomar glutatión directo?
+            Por qué un precursor es más efectivo que tomar glutatión directo
           </p>
           <p class="mt-1.5 text-sm leading-relaxed text-texto-secundario">
-            El glutatión en cápsulas suele descomponerse en el sistema digestivo
-            antes de llegar a tus células. Immunocal aporta los bloques
-            precursores (cisteína enlazada) para que tu propio organismo lo
-            sintetice de manera natural.
+            El glutatión en cápsulas suele descomponerse durante la digestión
+            antes de llegar a tus células. Cada sobre de 10 g de Immunocal
+            aporta 9 g de proteína de suero sin desnaturalizar con cisteína
+            enlazada para que tu propio organismo lo sintetice de forma natural.
           </p>
         </div>
       </div>
@@ -41,7 +41,7 @@ const { ciencia } = configuracionSitio;
         {
           ciencia.puntos.map((punto) => (
             <article class="flex flex-col gap-1 rounded-2xl border border-borde-suave bg-fondo-suave p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-5">
-              <span class="text-3xl font-extrabold text-cian-cientifico sm:text-4xl lg:min-w-32">
+              <span class="text-2xl font-extrabold text-cian-cientifico sm:text-3xl lg:min-w-36">
                 {punto.cifra}
               </span>
               <div>
