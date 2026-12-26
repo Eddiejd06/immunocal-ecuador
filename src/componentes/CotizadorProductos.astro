@@ -1,0 +1,526 @@
+---
+import {
+  calcularPrecioSuscripcion,
+  configuracionSitio,
+  DESCUENTO_SUSCRIPCION,
+  formatearPrecioUsd,
+} from '../datos/configuracionSitio';
+
+const { asesor, productos } = configuracionSitio;
+
+const datosCotizadorCliente = JSON.stringify({
+  telefonoWhatsapp: asesor.telefonoWhatsapp,
+  descuentoSuscripcion: DESCUENTO_SUSCRIPCION,
+  productos: productos.map((producto) => ({
+    id: producto.id,
+    nombre: producto.nombre,
+    precioMenor: producto.precioMenor,
+    precioSuscripcion: calcularPrecioSuscripcion(producto.precioMenor),
+  })),
+});
+---
+
+<section
+  id="cotizador"
+  class="seccion-espaciada border-t border-borde-suave bg-white"
+  data-cotizador-config={datosCotizadorCliente}
+>
+  <div class="contenedor-principal">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="etiqueta-confianza">
+        Precios oficiales en Ecuador (USD)
+      </span>
+      <h2 class="titulo-seccion mt-4">
+        Arma tu cotización y envíala por WhatsApp
+      </h2>
+      <p class="subtitulo-seccion">
+        Selecciona las cajas que necesitas, compara el ahorro del 25 % con
+        Suscripción y envía tu pedido listo para coordinar el despacho a tu
+        ciudad.
+      </p>
+    </div>
+
+    <div class="mt-10 grid items-start gap-8 lg:grid-cols-12">
+      <!-- Columna izquierda: interruptor de suscripción y lista de productos -->
+      <div class="space-y-4 lg:col-span-7">
+        <!-- Interruptor destacado de Suscripción -25 % -->
+        <label
+          for="casilla-suscripcion"
+          class="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-cian-cientifico/40 bg-cian-cientifico/5 p-4 transition-colors hover:border-cian-cientifico sm:p-5"
+        >
+          <div>
+            <span class="block text-sm font-bold text-azul-marino sm:text-base">
+              Aplicar 25 % de descuento con Suscripción
+            </span>
+            <span class="mt-0.5 block text-xs text-texto-secundario sm:text-sm">
+              Actívalo para ver el precio preferente oficial en cada producto.
+            </span>
+          </div>
+
+          <span class="relative inline-flex shrink-0 items-center">
+            <input
+              id="casilla-suscripcion"
+              type="checkbox"
+              class="peer sr-only"
+            />
+            <span
+              class="h-7 w-12 rounded-full bg-slate-300 transition-colors duration-200 peer-checked:bg-verde-whatsapp peer-focus-visible:ring-2 peer-focus-visible:ring-cian-cientifico peer-focus-visible:ring-offset-2"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="pointer-events-none absolute left-1 h-5 w-5 rounded-full bg-white shadow-xs transition-transform duration-200 peer-checked:translate-x-5"
+              aria-hidden="true"
+            ></span>
+          </span>
+        </label>
+
+        <!-- Lista de los 5 productos del catálogo -->
+        <ul class="space-y-3" aria-label="Lista de productos para cotizar">
+          {
+            productos.map((producto) => {
+              const precioSuscripcion = calcularPrecioSuscripcion(
+                producto.precioMenor
+              );
+
+              return (
+                <li
+                  class="fila-producto-cotizador flex flex-col justify-between gap-4 rounded-2xl border border-borde-suave bg-fondo-suave/60 p-4 transition-colors sm:flex-row sm:items-center"
+                  data-fila-producto={producto.id}
+                >
+                  <div class="flex items-center gap-3.5">
+                    {producto.imagenPrincipal && (
+                      <img
+                        src={producto.imagenPrincipal}
+                        alt={producto.nombre}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-14 w-14 shrink-0 rounded-xl border border-borde-suave bg-white p-1.5 object-contain"
+                      />
+                    )}
+                    <div>
+                      <h3 class="text-base font-bold text-azul-marino">
+                        {producto.nombre}
+                      </h3>
+                      <p class="text-xs text-texto-secundario">
+                        {producto.presentacion ?? producto.etiqueta}
+                      </p>
+                      <div class="mt-1.5 flex flex-wrap items-baseline gap-2">
+                        <span
+                          class="precio-unitario-actual text-base font-extrabold text-azul-marino"
+                          data-precio-actual={producto.id}
+                        >
+                          {formatearPrecioUsd(producto.precioMenor)}
+                        </span>
+                        <span
+                          class="precio-unitario-tachado hidden text-xs font-medium text-texto-secundario line-through"
+                          data-precio-tachado={producto.id}
+                        >
+                          {formatearPrecioUsd(producto.precioMenor)}
+                        </span>
+                        <span
+                          class="etiqueta-precio-suscripcion text-xs font-semibold text-verde-whatsapp"
+                          data-etiqueta-ahorro-item={producto.id}
+                        >
+                          ({formatearPrecioUsd(precioSuscripcion)} con -25 %)
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Controles de cantidad (-, número, +) -->
+                  <div class="flex items-center justify-between gap-3 border-t border-borde-suave pt-3 sm:justify-end sm:border-t-0 sm:pt-0">
+                    <span class="text-xs font-medium text-texto-secundario sm:hidden">
+                      Cantidad
+                    </span>
+                    <div class="inline-flex items-center rounded-xl border border-borde-suave bg-white p-1 shadow-2xs">
+                      <button
+                        type="button"
+                        class="boton-restar-cantidad flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-lg font-bold text-azul-marino transition-colors hover:bg-fondo-suave disabled:cursor-not-allowed disabled:opacity-35"
+                        data-accion-cantidad="restar"
+                        data-id-producto={producto.id}
+                        aria-label={`Quitar una unidad de ${producto.nombre}`}
+                        disabled
+                      >
+                        −
+                      </button>
+                      <output
+                        class="min-w-10 text-center text-base font-bold text-azul-marino"
+                        data-cantidad-producto={producto.id}
+                        aria-live="polite"
+                      >
+                        0
+                      </output>
+                      <button
+                        type="button"
+                        class="boton-sumar-cantidad flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-lg font-bold text-azul-marino transition-colors hover:bg-fondo-suave"
+                        data-accion-cantidad="sumar"
+                        data-id-producto={producto.id}
+                        aria-label={`Agregar una unidad de ${producto.nombre}`}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <!-- Columna derecha: resumen en tiempo real y envío a WhatsApp -->
+      <aside class="rounded-3xl border border-borde-suave bg-fondo-suave p-6 shadow-sm sm:p-7 lg:sticky lg:top-24 lg:col-span-5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xl font-bold text-azul-marino">
+            Resumen de cotización
+          </h3>
+          <button
+            type="button"
+            id="boton-limpiar-cotizacion"
+            class="hidden cursor-pointer text-xs font-semibold text-texto-secundario underline hover:text-azul-marino"
+          >
+            Vaciar
+          </button>
+        </div>
+
+        <p
+          id="mensaje-cotizador-vacio"
+          class="mt-4 rounded-xl border border-dashed border-borde-suave bg-white p-4 text-sm text-texto-secundario"
+        >
+          Usa el botón <strong class="text-azul-marino">+</strong> en los
+          productos que te interesen para calcular tu total en dólares.
+        </p>
+
+        <ul
+          id="lista-resumen-seleccion"
+          class="mt-4 hidden space-y-2 rounded-xl border border-borde-suave bg-white p-4 text-sm"
+        ></ul>
+
+        <dl class="mt-5 space-y-3 border-t border-borde-suave pt-4 text-sm">
+          <div class="flex items-center justify-between text-texto-secundario">
+            <dt>Modalidad</dt>
+            <dd id="resumen-modalidad" class="font-semibold text-azul-marino">
+              Al por menor
+            </dd>
+          </div>
+
+          <div class="flex items-center justify-between text-texto-secundario">
+            <dt>Subtotal (precio menor)</dt>
+            <dd id="resumen-subtotal" class="font-semibold text-azul-marino">
+              $0.00 USD
+            </dd>
+          </div>
+
+          <div
+            id="fila-resumen-ahorro"
+            class="hidden items-center justify-between font-semibold text-verde-whatsapp"
+          >
+            <dt>Ahorro Suscripción (25 %)</dt>
+            <dd id="resumen-ahorro">-$0.00 USD</dd>
+          </div>
+
+          <div class="flex items-baseline justify-between border-t border-borde-suave pt-3">
+            <dt class="text-base font-bold text-azul-marino">
+              Total estimado
+            </dt>
+            <dd
+              id="resumen-total"
+              class="text-2xl font-extrabold text-azul-marino"
+            >
+              $0.00 USD
+            </dd>
+          </div>
+        </dl>
+
+        <p class="mt-4 text-xs leading-relaxed text-texto-secundario">
+          El costo de envío se coordina según tu ciudad en Ecuador (despacho
+          oficial sellado a las 24 provincias).
+        </p>
+
+        <button
+          type="button"
+          id="boton-enviar-cotizacion"
+          disabled
+          class="boton-primario mt-5 w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-verde-whatsapp"
+        >
+          Enviar cotización por WhatsApp
+        </button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { construirEnlaceWhatsapp } from '../utilidades/whatsapp';
+
+  interface ProductoCotizable {
+    id: string;
+    nombre: string;
+    precioMenor: number;
+    precioSuscripcion: number;
+  }
+
+  interface ConfiguracionCotizador {
+    telefonoWhatsapp: string;
+    descuentoSuscripcion: number;
+    productos: ProductoCotizable[];
+  }
+
+  function redondearCentavos(valor: number): number {
+    return Math.round(valor * 100) / 100;
+  }
+
+  function formatearUsd(valor: number): string {
+    return `$${valor.toFixed(2)} USD`;
+  }
+
+  const seccionCotizador = document.getElementById('cotizador');
+  const datosJson = seccionCotizador?.getAttribute('data-cotizador-config');
+
+  if (seccionCotizador && datosJson) {
+    const configuracion: ConfiguracionCotizador = JSON.parse(datosJson);
+    const cantidades = new Map<string, number>();
+
+    configuracion.productos.forEach((producto) => {
+      cantidades.set(producto.id, 0);
+    });
+
+    const casillaSuscripcion = document.getElementById(
+      'casilla-suscripcion'
+    ) as HTMLInputElement | null;
+    const botonLimpiar = document.getElementById(
+      'boton-limpiar-cotizacion'
+    ) as HTMLButtonElement | null;
+    const botonEnviar = document.getElementById(
+      'boton-enviar-cotizacion'
+    ) as HTMLButtonElement | null;
+    const mensajeVacio = document.getElementById('mensaje-cotizador-vacio');
+    const listaResumen = document.getElementById('lista-resumen-seleccion');
+    const resumenModalidad = document.getElementById('resumen-modalidad');
+    const resumenSubtotal = document.getElementById('resumen-subtotal');
+    const filaAhorro = document.getElementById('fila-resumen-ahorro');
+    const resumenAhorro = document.getElementById('resumen-ahorro');
+    const resumenTotal = document.getElementById('resumen-total');
+
+    function actualizarInterfaz(): void {
+      const suscripcionActiva = Boolean(casillaSuscripcion?.checked);
+      let subtotalMenor = 0;
+      let totalPagar = 0;
+      let unidadesTotales = 0;
+
+      if (listaResumen) {
+        listaResumen.innerHTML = '';
+      }
+
+      configuracion.productos.forEach((producto) => {
+        const cantidad = cantidades.get(producto.id) ?? 0;
+        const precioUnitario = suscripcionActiva
+          ? producto.precioSuscripcion
+          : producto.precioMenor;
+
+        // Actualizar precios visibles en cada fila de producto
+        const nodoPrecioActual = seccionCotizador?.querySelector<HTMLElement>(
+          `[data-precio-actual="${producto.id}"]`
+        );
+        const nodoPrecioTachado = seccionCotizador?.querySelector<HTMLElement>(
+          `[data-precio-tachado="${producto.id}"]`
+        );
+        const nodoEtiquetaItem = seccionCotizador?.querySelector<HTMLElement>(
+          `[data-etiqueta-ahorro-item="${producto.id}"]`
+        );
+        const nodoCantidad = seccionCotizador?.querySelector<HTMLElement>(
+          `[data-cantidad-producto="${producto.id}"]`
+        );
+        const nodoFila = seccionCotizador?.querySelector<HTMLElement>(
+          `[data-fila-producto="${producto.id}"]`
+        );
+        const botonRestar = seccionCotizador?.querySelector<HTMLButtonElement>(
+          `button[data-accion-cantidad="restar"][data-id-producto="${producto.id}"]`
+        );
+
+        if (nodoPrecioActual) {
+          nodoPrecioActual.textContent = formatearUsd(precioUnitario);
+        }
+
+        if (nodoPrecioTachado) {
+          nodoPrecioTachado.classList.toggle('hidden', !suscripcionActiva);
+        }
+
+        if (nodoEtiquetaItem) {
+          nodoEtiquetaItem.textContent = suscripcionActiva
+            ? 'Suscripción -25 % activa'
+            : `(${formatearUsd(producto.precioSuscripcion)} con -25 %)`;
+        }
+
+        if (nodoCantidad) {
+          nodoCantidad.textContent = String(cantidad);
+        }
+
+        if (botonRestar) {
+          botonRestar.disabled = cantidad <= 0;
+        }
+
+        if (nodoFila) {
+          nodoFila.classList.toggle('border-cian-cientifico', cantidad > 0);
+          nodoFila.classList.toggle('bg-white', cantidad > 0);
+        }
+
+        if (cantidad > 0) {
+          unidadesTotales += cantidad;
+          const subtotalItemMenor = redondearCentavos(
+            producto.precioMenor * cantidad
+          );
+          const subtotalItemActual = redondearCentavos(
+            precioUnitario * cantidad
+          );
+
+          subtotalMenor = redondearCentavos(subtotalMenor + subtotalItemMenor);
+          totalPagar = redondearCentavos(totalPagar + subtotalItemActual);
+
+          if (listaResumen) {
+            const itemLi = document.createElement('li');
+            itemLi.className =
+              'flex items-start justify-between gap-3 text-texto-principal';
+
+            const textoNombre = document.createElement('span');
+            textoNombre.textContent = `${cantidad} × ${producto.nombre}`;
+
+            const textoMonto = document.createElement('span');
+            textoMonto.className = 'shrink-0 font-semibold text-azul-marino';
+            textoMonto.textContent = formatearUsd(subtotalItemActual);
+
+            itemLi.append(textoNombre, textoMonto);
+            listaResumen.appendChild(itemLi);
+          }
+        }
+      });
+
+      const ahorroTotal = redondearCentavos(subtotalMenor - totalPagar);
+      const haySeleccion = unidadesTotales > 0 && totalPagar > 0;
+
+      mensajeVacio?.classList.toggle('hidden', haySeleccion);
+      listaResumen?.classList.toggle('hidden', !haySeleccion);
+      botonLimpiar?.classList.toggle('hidden', !haySeleccion);
+
+      if (resumenModalidad) {
+        resumenModalidad.textContent = suscripcionActiva
+          ? 'Suscripción (-25 %)'
+          : 'Al por menor';
+      }
+
+      if (resumenSubtotal) {
+        resumenSubtotal.textContent = formatearUsd(subtotalMenor);
+      }
+
+      if (filaAhorro) {
+        filaAhorro.classList.toggle('hidden', !suscripcionActiva);
+        filaAhorro.classList.toggle('flex', suscripcionActiva);
+      }
+
+      if (resumenAhorro) {
+        resumenAhorro.textContent = `-${formatearUsd(ahorroTotal)}`;
+      }
+
+      if (resumenTotal) {
+        resumenTotal.textContent = formatearUsd(totalPagar);
+      }
+
+      if (botonEnviar) {
+        botonEnviar.disabled = !haySeleccion;
+      }
+    }
+
+    // Eventos de botones + y -
+    seccionCotizador
+      .querySelectorAll<HTMLButtonElement>('button[data-accion-cantidad]')
+      .forEach((boton) => {
+        boton.addEventListener('click', () => {
+          const idProducto = boton.dataset.idProducto;
+          const accion = boton.dataset.accionCantidad;
+          if (!idProducto || !cantidades.has(idProducto)) return;
+
+          const actual = cantidades.get(idProducto) ?? 0;
+          const siguiente =
+            accion === 'sumar' ? actual + 1 : Math.max(0, actual - 1);
+
+          cantidades.set(idProducto, siguiente);
+          actualizarInterfaz();
+        });
+      });
+
+    // Cambio en el interruptor de suscripción
+    casillaSuscripcion?.addEventListener('change', () => {
+      actualizarInterfaz();
+    });
+
+    // Limpiar selección
+    botonLimpiar?.addEventListener('click', () => {
+      configuracion.productos.forEach((producto) => {
+        cantidades.set(producto.id, 0);
+      });
+      actualizarInterfaz();
+    });
+
+    // Enviar cotización redactada a WhatsApp
+    botonEnviar?.addEventListener('click', () => {
+      const suscripcionActiva = Boolean(casillaSuscripcion?.checked);
+      const lineasProductos: string[] = [];
+      let subtotalMenor = 0;
+      let totalEstimado = 0;
+
+      configuracion.productos.forEach((producto) => {
+        const cantidad = cantidades.get(producto.id) ?? 0;
+        if (cantidad <= 0) return;
+
+        const precioUnitario = suscripcionActiva
+          ? producto.precioSuscripcion
+          : producto.precioMenor;
+        const totalLinea = redondearCentavos(precioUnitario * cantidad);
+
+        subtotalMenor = redondearCentavos(
+          subtotalMenor + producto.precioMenor * cantidad
+        );
+        totalEstimado = redondearCentavos(totalEstimado + totalLinea);
+
+        lineasProductos.push(
+          `• ${cantidad}x ${producto.nombre} (${formatearUsd(precioUnitario)} c/u) = ${formatearUsd(totalLinea)}`
+        );
+      });
+
+      if (lineasProductos.length === 0 || totalEstimado <= 0) return;
+
+      const ahorro = redondearCentavos(subtotalMenor - totalEstimado);
+      const modalidadTexto = suscripcionActiva
+        ? 'Suscripción (-25 %)'
+        : 'Al por menor';
+
+      const bloquesMensaje = [
+        'Hola Eddison, armé esta cotización de Immunocal en tu página web:',
+        '',
+        ...lineasProductos,
+        '',
+        `Modalidad: ${modalidadTexto}`,
+      ];
+
+      if (suscripcionActiva && ahorro > 0) {
+        bloquesMensaje.push(`Subtotal menor: ${formatearUsd(subtotalMenor)}`);
+        bloquesMensaje.push(`Ahorro (25 %): -${formatearUsd(ahorro)}`);
+      }
+
+      bloquesMensaje.push(`Total estimado: ${formatearUsd(totalEstimado)}`);
+      bloquesMensaje.push(
+        '',
+        '¿Me ayudas a confirmar disponibilidad y el envío a mi ciudad en Ecuador?'
+      );
+
+      const urlWhatsapp = construirEnlaceWhatsapp(
+        configuracion.telefonoWhatsapp,
+        bloquesMensaje.join('\n')
+      );
+
+      window.open(urlWhatsapp, '_blank', 'noopener,noreferrer');
+    });
+
+    actualizarInterfaz();
+  }
+</script>

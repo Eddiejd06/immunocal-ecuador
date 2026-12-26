@@ -1,4 +1,20 @@
 // Interfaces en TypeScript estricto (100% en español)
+export const DESCUENTO_SUSCRIPCION = 0.25;
+
+/**
+ * Calcula el precio con 25 % de descuento por suscripción redondeado a 2 decimales.
+ */
+export function calcularPrecioSuscripcion(precioMenor: number): number {
+  return Math.round(precioMenor * (1 - DESCUENTO_SUSCRIPCION) * 100) / 100;
+}
+
+/**
+ * Formatea un monto numérico en dólares estadounidenses (ej. "$117.00 USD").
+ */
+export function formatearPrecioUsd(monto: number): string {
+  return `$${monto.toFixed(2)} USD`;
+}
+
 export interface TestimonioAsesor {
   nombre: string;
   ciudad: string;
@@ -64,6 +80,7 @@ export interface ProductoImmunocal {
   imagenSecundaria?: string;
   textoAlternativo?: string;
   presentacion?: string;
+  precioMenor: number;
   resumen: string;
   beneficios: string[];
   mensajeWhatsapp: string;
@@ -185,6 +202,7 @@ export const configuracionSitio: ConfiguracionSitio = {
   navegacion: [
     { etiqueta: 'Ciencia', destino: '#ciencia' },
     { etiqueta: 'Productos', destino: '#productos' },
+    { etiqueta: 'Cotizador', destino: '#cotizador' },
     { etiqueta: 'Test rápido', destino: '#diagnostico' },
     { etiqueta: 'Preguntas', destino: '#preguntas' },
   ],
@@ -274,6 +292,7 @@ export const configuracionSitio: ConfiguracionSitio = {
       imagenPrincipal: '/imagenes/productos/regular-caja.webp',
       imagenSecundaria: '/imagenes/productos/regular-sobre.webp',
       textoAlternativo: 'Caja y sobre de Immunocal Regular',
+      precioMenor: 117,
       resumen:
         'Un sobre en la mañana con agua fría o jugo, lo agitas y listo. Es la forma más sencilla de empezar y la que toma casi toda la familia.',
       beneficios: [
@@ -294,6 +313,7 @@ export const configuracionSitio: ConfiguracionSitio = {
       imagenSecundaria: '/imagenes/productos/platinum-sobre.webp',
       textoAlternativo:
         'Caja y sobre de Immunocal Platinum con minerales moduladores',
+      precioMenor: 167,
       resumen:
         'La misma proteína de Immunocal Regular con minerales moduladores (CMP y RMF). Está pensado para cuidar tu vitalidad, tu energía y tus huesos a medida que pasan los años.',
       beneficios: [
@@ -314,6 +334,7 @@ export const configuracionSitio: ConfiguracionSitio = {
       imagenPrincipal: '/imagenes/productos/sport-caja.webp',
       imagenSecundaria: '/imagenes/productos/sport-sobre.webp',
       textoAlternativo: 'Caja y sobre de Immunocal Sport para rendimiento físico',
+      precioMenor: 178,
       resumen:
         'Entrenas duro, recupérate mejor. Proteína de suero sin desnaturalizar con Nitro Boost (precursores de óxido nítrico) y extracto de cereza ácida.',
       beneficios: [
@@ -335,6 +356,7 @@ export const configuracionSitio: ConfiguracionSitio = {
       textoAlternativo: 'Caja y sobre de Immunocal Optimizer Rojos y Verdes',
       presentacion:
         '30 sobres de 6 g c/u (180 g) • Sabor cítrico frutos del bosque',
+      precioMenor: 87,
       resumen:
         'Sabe a frutos del bosque y se mezcla en el mismo vaso que tu Immunocal, así la toma de la mañana se vuelve algo que dan ganas de tomar. Lleva extracto de semillas de brócoli y más de 50 frutas y vegetales.',
       beneficios: [
@@ -355,6 +377,7 @@ export const configuracionSitio: ConfiguracionSitio = {
       imagenSecundaria: '/imagenes/productos/performance-sobre.webp',
       textoAlternativo: 'Caja y sobres de Optimizer Performance',
       presentacion: '14 sobres prácticos',
+      precioMenor: 56,
       resumen:
         'Es el sobre que guardas en la mochila para media tarde, cuando el día todavía no termina y no quieres otra taza de café. Combina Catalizador Nrf2™ con té verde, semilla de café verde y guaraná.',
       beneficios: [
@@ -442,9 +465,9 @@ export const configuracionSitio: ConfiguracionSitio = {
     },
     {
       pregunta:
-        '¿Cómo puedo conocer los precios actuales y promociones en Ecuador?',
+        '¿Cómo funciona el 25 % de descuento con Suscripción en Ecuador?',
       respuesta:
-        'Escríbeme por WhatsApp desde cualquier botón de esta página y te envío los precios vigentes, los paquetes disponibles y las opciones de compra preferente.',
+        'Al activar la modalidad de Suscripción oficial de Immunotec obtienes un 25 % de descuento sobre el precio al por menor en tus productos. Puedes usar el cotizador de esta página para calcular tu ahorro exacto y enviarme tu pedido por WhatsApp para ayudarte a configurarlo.',
     },
   ],
 
