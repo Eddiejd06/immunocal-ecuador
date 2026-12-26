@@ -18,7 +18,7 @@ export interface DatosAsesor {
   enlaceTiendaOficial: string; // Opcional: dejar vacío "" si solo usarás WhatsApp
   descripcionCorta: string;
   garantias: string[];
-  testimonio: TestimonioAsesor;
+  testimonios: TestimonioAsesor[];
 }
 
 export interface RespaldoEcuador {
@@ -156,11 +156,19 @@ export const configuracionSitio: ConfiguracionSitio = {
       'Envío con número de guía a Costa, Sierra, Amazonía y Galápagos.',
       'Asesoría gratuita antes y después de tu compra.',
     ],
-    testimonio: {
-      nombre: 'Mayra Boquez',
-      ciudad: 'Guayaquil, Ecuador',
-      cita: '[]',
-    },
+    testimonios: [
+      {
+        nombre: 'Katty Ortiz',
+        ciudad: 'Quito, Ecuador',
+        cita: 'Recibí mis cajas selladas en 48 horas y Eddison me explicó paso a paso cómo mezclar Immunocal en frío para aprovechar cada sobre.',
+      },
+      {
+        // Ejemplo: reemplazar con un testimonio real o eliminar este bloque antes de publicar
+        nombre: '[EDITAR: nombre]',
+        ciudad: '[EDITAR: ciudad, Ecuador]',
+        cita: '[EDITAR CON TESTIMONIO REAL: qué le gustó del servicio o del producto]',
+      },
+    ],
   },
 
   respaldoEcuador: {

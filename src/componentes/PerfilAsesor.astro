@@ -125,22 +125,34 @@ const inicialesAsesor = asesor.nombre
           </a>
         </div>
 
-        <!-- Tarjeta de testimonio -->
-        <figure class="mt-8 rounded-2xl border border-borde-suave bg-fondo-suave p-5">
-          <p class="text-sm font-semibold text-azul-marino">
-            Lo que dice un cliente
-          </p>
-          <blockquote class="mt-2 text-sm leading-relaxed text-texto-principal italic sm:text-base">
-            “{asesor.testimonio.cita}”
-          </blockquote>
-          <figcaption class="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-texto-secundario">
-            <span class="font-bold text-azul-marino">
-              {asesor.testimonio.nombre}
-            </span>
-            <span aria-hidden="true">•</span>
-            <span>{asesor.testimonio.ciudad}</span>
-          </figcaption>
-        </figure>
+        <!-- Testimonios de clientes -->
+        {
+          asesor.testimonios.length > 0 && (
+            <div class="mt-8">
+              <p class="text-sm font-semibold text-azul-marino">
+                {asesor.testimonios.length > 1
+                  ? 'Lo que dicen mis clientes'
+                  : 'Lo que dice un cliente'}
+              </p>
+              <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                {asesor.testimonios.map((testimonio) => (
+                  <figure class="flex flex-col justify-between rounded-2xl border border-borde-suave bg-fondo-suave p-5">
+                    <blockquote class="text-sm leading-relaxed text-texto-principal italic">
+                      “{testimonio.cita}”
+                    </blockquote>
+                    <figcaption class="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-texto-secundario">
+                      <span class="font-bold text-azul-marino">
+                        {testimonio.nombre}
+                      </span>
+                      <span aria-hidden="true">•</span>
+                      <span>{testimonio.ciudad}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )
+        }
       </div>
     </div>
 
